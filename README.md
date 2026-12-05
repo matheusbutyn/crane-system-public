@@ -6,6 +6,7 @@ Sistema desktop profissional desenvolvido em JavaFX e PostgreSQL para engenharia
 
 ## Sumário
 - [Visão Geral](#-visão-geral)
+- [Capturas de Tela](#-capturas-de-tela)
 - [Funcionalidades Principais](#-funcionalidades-principais)
 - [Tecnologias Utilizadas](#-tecnologias-utilizadas)
 - [Entrega e Implantação (Instalador e Versão Portátil)](#-entrega-e-implantação-instalador-e-versão-portátil)
@@ -23,6 +24,18 @@ Sistema desktop profissional desenvolvido em JavaFX e PostgreSQL para engenharia
 ## Visão Geral
 
 O **Crane System** auxilia engenheiros e riggers no dimensionamento, cálculo e documentação técnica de içamento de cargas, garantindo estrita conformidade com normas regulamentadoras e de segurança (limiares de segurança, pressão sobre o solo, esforço de sapatas, raios e ângulos operacionais). O sistema calcula parâmetros em tempo real e exporta o documento técnico oficial em PDF diagramado com alta fidelidade visual.
+
+---
+
+## Capturas de Tela
+
+| Painel Inicial | Momento de Carga |
+| :---: | :---: |
+| ![Painel Inicial](docs/images/01-home.png) | ![Momento de Carga](docs/images/02-momento.png) |
+
+| Anotador de Tabela de Carga | Relatório Técnico em PDF |
+| :---: | :---: |
+| ![Anotador de Tabela de Carga](docs/images/03-paint.png) | ![Relatório Técnico em PDF](docs/images/04-pdf.png) |
 
 ---
 
