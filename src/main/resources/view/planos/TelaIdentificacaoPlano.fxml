@@ -191,7 +191,7 @@
                               <VBox prefWidth="520.0" spacing="4.0" HBox.hgrow="ALWAYS">
                                  <children>
                                     <Label styleClass="titulo_filtro" text="Local da Operação*" />
-                                    <TextField fx:id="campoLocal" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: Unidade Industrial Baterax - Umuarama/PR" styleClass="caixa_texto" />
+                                    <TextField fx:id="campoLocal" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: Unidade Industrial - Setor Norte" styleClass="caixa_texto" />
                                  </children>
                               </VBox>
                               <VBox prefWidth="400.0" spacing="4.0" HBox.hgrow="ALWAYS">
