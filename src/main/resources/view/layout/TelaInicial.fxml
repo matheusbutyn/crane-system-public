@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="main" alignment="CENTER" prefHeight="720.0" prefWidth="1030.0" spacing="30.0" styleClass="telas" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.moove.crane.controller.layout.TelaInicialController">
+   <children>
+      <VBox>
+         <children>
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" prefWidth="1000.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="31.0" styleClass="barra_de_navegacao">
+                     <children>
+                        <Button alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="25.0" prefWidth="25.0" styleClass="botao_barra_de_navegacao_clicavel">
+                           <graphic>
+                              <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
+                                 <image>
+                                    <Image url="@../../images/home_azul.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <HBox.margin>
+                              <Insets left="2.0" right="3.5" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets bottom="2.5" left="2.5" right="2.5" top="2.5" />
+                     </padding>
+                  </HBox>
+                  <Region prefHeight="0.0" prefWidth="2000.0" />
+                  <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" styleClass="titulo_da_pagina" text="INÍCIO" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial Nova Cond Light" size="40.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="2.5" left="2.5" right="2.5" top="2.5" />
+               </padding>
+               <cursor>
+                  <Cursor fx:constant="DEFAULT" />
+               </cursor>
+               <VBox.margin>
+                  <Insets top="-20.0" />
+               </VBox.margin>
+            </HBox>
+            <Separator style="-fx-background-color: #000000;">
+               <VBox.margin>
+                  <Insets bottom="-8.0" top="12.0" />
+               </VBox.margin>
+            </Separator>
+         </children>
+      </VBox>
+      <VBox prefWidth="800.0" styleClass="tabela_para_itens_em_geral">
+         <children>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label minHeight="-Infinity" minWidth="-Infinity" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 32;" text="RECENTES" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial Nova Cond Light" size="40.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="8.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Region minHeight="-Infinity" prefHeight="80.0" prefWidth="2000.0" />
+                  <ImageView fx:id="icon" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/restaurar.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets right="8.0" />
+                     </HBox.margin>
+                  </ImageView>
+               </children>
+               <padding>
+                  <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+               </padding>
+            </HBox>
+            <Separator />
+            <HBox alignment="CENTER_LEFT" prefHeight="60.0" styleClass="cabecalho_tabela_recentes">
+               <children>
+                  <Label alignment="CENTER" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 20;" text="DATA DE ABERTURA" textAlignment="CENTER" wrapText="true" />
+                  <Separator orientation="VERTICAL" />
+                  <Label alignment="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 20;" text="DESCRIÇÃO DO PLANO" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <Separator />
+            <HBox alignment="CENTER_LEFT" prefHeight="65.0">
+               <children>
+                  <Label fx:id="labelDataPrimeiro" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DATA" textAlignment="CENTER" wrapText="true">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding></Label>
+                  <Separator orientation="VERTICAL" />
+                  <Label fx:id="labelDescricaoPrimeiro" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DESCRIÇÃO PLANO" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Separator orientation="VERTICAL" />
+                  <HBox alignment="CENTER" maxWidth="65.0" minWidth="65.0" prefWidth="65.0">
+                     <children>
+                        <Button fx:id="btnEditarPrimeiro" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editarPlano" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                           <graphic>
+                              <ImageView fx:id="iconeEditarPrimeiro" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../images/pencil.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <cursor>
+                              <Cursor fx:constant="OPEN_HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <Separator />
+            <HBox alignment="CENTER_LEFT" prefHeight="65.0">
+               <children>
+                  <Label fx:id="labelDataSegundo" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DATA" textAlignment="CENTER" wrapText="true">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding></Label>
+                  <Separator orientation="VERTICAL" />
+                  <Label fx:id="labelDescricaoSegundo" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DESCRIÇÃO PLANO" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Separator orientation="VERTICAL" />
+                  <HBox alignment="CENTER" maxWidth="65.0" minWidth="65.0" prefWidth="65.0">
+                     <children>
+                        <Button fx:id="btnEditarSegundo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editarPlano" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                           <graphic>
+                              <ImageView fx:id="iconeEditarPrimeiro1" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../images/pencil.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <cursor>
+                              <Cursor fx:constant="OPEN_HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <Separator />
+            <HBox alignment="CENTER_LEFT" prefHeight="65.0">
+               <children>
+                  <Label fx:id="labelDataTerceiro" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DATA" textAlignment="CENTER" wrapText="true">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding></Label>
+                  <Separator orientation="VERTICAL" />
+                  <Label fx:id="labelDescricaoTerceiro" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DESCRIÇÃO PLANO" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Separator orientation="VERTICAL" />
+                  <HBox alignment="CENTER" maxWidth="65.0" minWidth="65.0" prefWidth="65.0">
+                     <children>
+                        <Button fx:id="btnEditarTerceiro" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editarPlano" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                           <graphic>
+                              <ImageView fx:id="iconeEditarPrimeiro2" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../images/pencil.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <cursor>
+                              <Cursor fx:constant="OPEN_HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <Separator />
+            <HBox alignment="CENTER_LEFT" prefHeight="65.0">
+               <children>
+                  <Label fx:id="labelDataQuarto" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DATA" textAlignment="CENTER" wrapText="true">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding></Label>
+                  <Separator orientation="VERTICAL" />
+                  <Label fx:id="labelDescricaoQuarto" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" text="DESCRIÇÃO PLANO" textAlignment="CENTER" wrapText="true" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Separator orientation="VERTICAL" />
+                  <HBox alignment="CENTER" maxWidth="65.0" minWidth="65.0" prefWidth="65.0">
+                     <children>
+                        <Button fx:id="btnEditarQuarto" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editarPlano" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                           <graphic>
+                              <ImageView fx:id="iconeEditarPrimeiro3" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../images/pencil.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <cursor>
+                              <Cursor fx:constant="OPEN_HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <Separator />
+         </children>
+         <VBox.margin>
+            <Insets top="-2.0" />
+         </VBox.margin>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+         <children>
+            <Button fx:id="btnNovoPlano" alignment="CENTER" graphicTextGap="10.0" mnemonicParsing="false" onAction="#clicarBotaoElaborarPlano" prefHeight="100.0" prefWidth="330.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 22;" styleClass="button_main" text="NOVO PLANO" textAlignment="CENTER" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+               <graphic>
+                  <ImageView fx:id="novoPlanoImage" fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/plus.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="CENTER" graphicTextGap="0.0" layoutX="615.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onAction="#consultarPlanos" prefHeight="100.0" prefWidth="100.0" styleClass="button_main" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+               <graphic>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/buscar_branco.png" />
+                     </image>
+                     <viewport>
+                        <Rectangle2D />
+                     </viewport>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="CENTER" graphicTextGap="0.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onAction="#clicarBotaoGestaoPlanos" prefHeight="100.0" prefWidth="100.0" styleClass="button_main" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+               <graphic>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/gestao_branco.png" />
+                     </image>
+                     <viewport>
+                        <Rectangle2D />
+                     </viewport>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnAjuda" alignment="CENTER" graphicTextGap="0.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onAction="#abrirAjuda" prefHeight="100.0" prefWidth="100.0" styleClass="button_main" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+               <graphic>
+                  <ImageView fx:id="iconeAjuda" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/ajuda_branco.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

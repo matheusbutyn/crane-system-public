@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.controlsfx.control.SearchableComboBox?>
+
+<VBox fx:id="main" alignment="TOP_CENTER" fillWidth="true" maxWidth="1360.0" stylesheets="@../../../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.moove.crane.controller.gerenciamento.guindaste.abas.AbaDadosPrincipaisController">
+   <children>
+      <Separator style="-fx-background-color: #D9D9D9;" />
+      <ScrollPane fx:id="scrollPaneDadosPrincipais" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox spacing="16.0" styleClass="background_normal">
+               <padding>
+                  <Insets bottom="22.0" left="20.0" right="20.0" top="16.0" />
+               </padding>
+               <children>
+                  <Label styleClass="titulo_obrigatorio" text="* Campos obrigatórios" />
+
+                  <!-- BLOCO 1: IDENTIFICAÇÃO -->
+                  <VBox spacing="12.0" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <padding>
+                        <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="secao_formulario_titulo" text="1. IDENTIFICAÇÃO E FABRICANTE" />
+                        <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                           <children>
+                              <VBox prefWidth="320.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Modelo*" />
+                                    <TextField fx:id="campoModelo" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: STC 250 H" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="420.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Fabricante*" />
+                                    <StackPane fx:id="inferiorFabricante" styleClass="card_inferior">
+                                       <children>
+                                          <HBox fx:id="painelInsercao" alignment="CENTER_LEFT" spacing="8.0" visible="false">
+                                             <children>
+                                                <TextField fx:id="campoDigitarFab" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: Sany Heavy Industry" styleClass="caixa_texto" HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="btnConfirmarFab" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#confirmarNovoFabricante" prefHeight="40.0" prefWidth="40.0" styleClass="botao_confirmar">
+                                                   <graphic>
+                                                      <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../../../../images/check.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                   </graphic>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                                <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelarNovoFabricante" prefHeight="40.0" prefWidth="40.0" styleClass="botao_excluir">
+                                                   <graphic>
+                                                      <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../../../../images/cancelar.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                   </graphic>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                             </children>
+                                          </HBox>
+                                          <HBox fx:id="painelNormal" alignment="CENTER_LEFT" spacing="8.0">
+                                             <children>
+                                                <SearchableComboBox fx:id="comboboxFabricante" maxHeight="42.0" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" styleClass="caixa_texto" HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="btnCriar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#criarFabricante" prefHeight="40.0" prefWidth="40.0" styleClass="botao_editar">
+                                                   <graphic>
+                                                      <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../../../../images/plus.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                   </graphic>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                                <Button fx:id="btnExcluir" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#excluirFabricante" prefHeight="40.0" prefWidth="40.0" styleClass="botao_excluir">
+                                                   <graphic>
+                                                      <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                         <image>
+                                                            <Image url="@../../../../images/trash_can.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                   </graphic>
+                                                   <cursor>
+                                                      <Cursor fx:constant="HAND" />
+                                                   </cursor>
+                                                </Button>
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="220.0" spacing="4.0" HBox.hgrow="SOMETIMES">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Peso Próprio (kg)*" />
+                                    <TextField fx:id="campoPeso" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 33.000,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox spacing="4.0">
+                           <children>
+                              <Label styleClass="titulo_formulario" text="Descrição Completa*" />
+                              <TextField fx:id="campoDescricao" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: Guindaste Telescópico All Terrain Sany STC 250 H" styleClass="caixa_texto" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+
+                  <!-- BLOCO 2: CAPACIDADES E DIMENSÕES OBRIGATÓRIAS -->
+                  <VBox spacing="12.0" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <padding>
+                        <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="secao_formulario_titulo" text="2. CAPACIDADE NOMINAL, LANÇA E SAPATAS" />
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Capacidade Máx. de Elevação (kg)*" />
+                                    <TextField fx:id="campoCapacMax" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 25.000,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Altura da Capacidade Máx. (m)*" />
+                                    <TextField fx:id="campoAlturaCapac" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 3,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Comprimento Máx. da Lança (m)*" />
+                                    <TextField fx:id="campoCompLanca" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 39,50" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Abertura Longitudinal das Sapatas (m)*" />
+                                    <TextField fx:id="campoAbertLongit" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 4,80" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Abertura Lateral das Sapatas (m)*" />
+                                    <TextField fx:id="campoAbertLater" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 6,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <!-- BLOCO 3: PARÂMETROS ADICIONAIS OPCIONAIS -->
+                  <VBox spacing="12.0" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <padding>
+                        <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="secao_formulario_titulo" text="3. ESPECIFICAÇÕES COMPLEMENTARES (OPCIONAL)" />
+                        <HBox spacing="14.0">
+                           <children>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Comprimento do Jib (m)" />
+                                    <TextField fx:id="campoCompJib" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 8,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Contrapeso Total (kg)" />
+                                    <TextField fx:id="campoCpTotal" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 78.000,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Raio Mínimo (m)" />
+                                    <TextField fx:id="campoRaioMin" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 3,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Raio Máximo (m)" />
+                                    <TextField fx:id="campoRaioMax" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 32,00" styleClass="caixa_texto" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <!-- BLOCO 4: IMAGEM -->
+                  <VBox spacing="10.0" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <padding>
+                        <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="secao_formulario_titulo" text="4. IMAGEM ILUSTRATIVA DO GUINDASTE" />
+                        <HBox alignment="CENTER_LEFT" spacing="20.0">
+                           <children>
+                              <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="titulo_formulario" text="Arquivo de Imagem (PNG ou JPG)*" />
+                                    <HBox fx:id="hboxImagemGuindaste" alignment="CENTER_LEFT" fillHeight="false" spacing="6.0" styleClass="restaurar">
+                                       <children>
+                                          <Label fx:id="nomeImagem" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="38.0" styleClass="nome_restaurar" HBox.hgrow="ALWAYS">
+                                             <padding>
+                                                <Insets left="10.0" right="10.0" />
+                                             </padding>
+                                          </Label>
+                                          <Button fx:id="btnAnexar" mnemonicParsing="false" onAction="#anexarImagemGuind" prefHeight="38.0" prefWidth="38.0" styleClass="abrir_arquivo">
+                                             <graphic>
+                                                <ImageView fx:id="icon1" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                   <image>
+                                                      <Image url="@../../../../images/folder.png" />
+                                                   </image>
+                                                </ImageView>
+                                             </graphic>
+                                             <cursor>
+                                                <Cursor fx:constant="HAND" />
+                                             </cursor>
+                                          </Button>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="4.0" left="6.0" right="6.0" top="4.0" />
+                                       </padding>
+                                    </HBox>
+                                    <Label style="-fx-font-size: 12px; -fx-opacity: 0.78;" styleClass="titulo_filtro" text="Limite máximo de arquivo: 15 MB." />
+                                 </children>
+                              </VBox>
+                              <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="214.0" prefWidth="377.0" styleClass="nada">
+                                 <children>
+                                    <StackPane>
+                                       <children>
+                                          <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="214.0" prefWidth="377.0" styleClass="tabela_para_itens_em_geral">
+                                             <children>
+                                                <StackPane fx:id="painel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="210.0" prefWidth="373.0" translateX="2.0" translateY="2.0">
+                                                   <children>
+                                                      <ImageView fx:id="imagemGuindaste" fitHeight="210.0" fitWidth="373.0" pickOnBounds="true" preserveRatio="true">
+                                                         <viewport>
+                                                            <Rectangle2D />
+                                                         </viewport>
+                                                      </ImageView>
+                                                   </children>
+                                                </StackPane>
+                                             </children>
+                                          </Pane>
+                                          <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="214.0" prefWidth="377.0" styleClass="borda_imagem" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+                                 </padding>
+                              </Pane>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+               </children>
+            </VBox>
+         </content>
+         <styleClass>
+            <String fx:value="background_normal" />
+            <String fx:value="filtro_scroll" />
+         </styleClass>
+      </ScrollPane>
+   </children>
+   <padding>
+      <Insets top="4.0" />
+   </padding>
+</VBox>

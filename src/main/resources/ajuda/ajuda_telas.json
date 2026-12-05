@@ -1,0 +1,216 @@
+{
+  "default": {
+    "titulo": "Ajuda da Tela",
+    "resumo": "Consulte abaixo as orientações rápidas desta tela ou abra o manual completo do sistema.",
+    "topicos": [
+      "Use o atalho F1 a qualquer momento para abrir a ajuda da tela atual.",
+      "Pressione ESC para fechar janelas de alerta ou esta janela de ajuda.",
+      "Nos menus de consulta, pressione ENTER nos campos de texto para disparar a busca."
+    ]
+  },
+  "layout/TelaInicial.fxml": {
+    "titulo": "Tela Inicial",
+    "resumo": "Acesso rápido aos últimos Planos de Rigging abertos e ao início de novos estudos.",
+    "topicos": [
+      "Recentes: clique em qualquer linha para abrir ou continuar rapidamente um plano recente.",
+      "Novo Plano / Continuar Plano: inicia um novo estudo ou abre o gerenciador de rascunhos salvos automaticamente.",
+      "Gestão de Itens: acesse os cadastros de guindastes, equipamentos, empresas e responsáveis.",
+      "Parâmetros de Emissão e Backup: configure dados padrão de emissão ou exporte/restaure backups (.crane)."
+    ]
+  },
+  "layout/TelaGestaoPlanos.fxml": {
+    "titulo": "Gestão de Itens",
+    "resumo": "Central de cadastros auxiliares utilizados na elaboração dos Planos de Rigging.",
+    "topicos": [
+      "Guindastes: cadastre modelos, especificações técnicas, tabelas de carga e equipamentos vinculados.",
+      "Equipamentos: gerencie acessórios de içamento (cintas, manilhas, moitões, balancins, cabos).",
+      "Empresas: mantenha o cadastro de empresas executoras e solicitantes.",
+      "Responsáveis: cadastre riggers e engenheiros responsáveis com registro profissional e assinatura."
+    ]
+  },
+  "planos/TelaIdentificacaoPlano.fxml": {
+    "titulo": "1. Identificação do Plano",
+    "resumo": "Dados cadastrais iniciais, objeto do içamento e responsáveis técnicos pela operação.",
+    "topicos": [
+      "Campos com * são obrigatórios para concluir o plano.",
+      "Descrição do Objeto (CAPA): texto completo exibido na capa do PDF; Descrição Marginal: versão resumida para o rodapé/cabeçalho.",
+      "Rigger e Engenheiro: selecione nos cadastros ou use '+' / lápis para cadastrar ou editar sem perder o plano.",
+      "Use 'Salvar Rascunho' no menu lateral sempre que quiser garantir o salvamento local."
+    ]
+  },
+  "planos/TelaGuindastePlano.fxml": {
+    "titulo": "2. Seleção do Guindaste",
+    "resumo": "Escolha do guindaste que executará o içamento.",
+    "topicos": [
+      "Filtre ou selecione o modelo de guindaste desejado na lista.",
+      "Confira na ficha técnica os valores de peso próprio, capacidade máxima, lança, jib e dimensões de sapatas.",
+      "A troca de guindaste pode exigir nova seleção de tabela de carga na etapa 5 (Momento de Carga)."
+    ]
+  },
+  "planos/TelaEquipamentosPlano.fxml": {
+    "titulo": "3. Equipamentos e Acessórios",
+    "resumo": "Composição dos acessórios de amarração e içamento que compõem a carga bruta.",
+    "topicos": [
+      "Adicione os equipamentos vinculados ao guindaste ou do catálogo geral e informe a quantidade.",
+      "Itens marcados como 'Compõe Içamento' somam seu peso automaticamente ao cálculo do Limiar de Segurança.",
+      "Verifique se o peso unitário e a quantidade de cada acessório estão corretos antes de avançar."
+    ]
+  },
+  "planos/TelaParametrosOperacionaisPlano.fxml": {
+    "titulo": "4. Parâmetros Operacionais",
+    "resumo": "Configuração geométrica e operacional do guindaste e do cabo de aço durante o içamento.",
+    "topicos": [
+      "Informe ângulos, comprimentos de lança/jib, vento máximo admissível, abertura de sapatas e giro de quadrante.",
+      "Preencha os dados do cabo (descrição, diâmetro, comprimento, peso por metro e pernas de cabo) quando aplicável.",
+      "O peso do cabo informado compõe o peso total içado no cálculo de momento de carga."
+    ]
+  },
+  "planos/TelaMomentoCargaPlano.fxml": {
+    "titulo": "5. Momento de Carga",
+    "resumo": "Cruzamento entre carga total, raio operacional e tabela de carga do guindaste.",
+    "topicos": [
+      "Selecione a tabela de carga aplicável: se ela possuir pontos parametrizados ('pts'), o sistema sugere automaticamente a capacidade para a Lança e o Raio da etapa 4.",
+      "Caso digite uma capacidade acima do valor parametrizado para aquele raio/lança, um aviso imediato é exibido.",
+      "Limiar de Segurança: razão entre o peso total içado e a capacidade da tabela. Planos concluídos exigem Limiar <= 100%.",
+      "Use o anotador gráfico sobre a tabela de carga para destacar a célula/faixa utilizada no relatório PDF."
+    ]
+  },
+  "planos/TelaEstudoEmpiricoPlano.fxml": {
+    "titulo": "6. Estudo Empírico do Solo",
+    "resumo": "Verificação da pressão aplicada pelas sapatas sobre o solo e dimensionamento de pranchadas (mats).",
+    "topicos": [
+      "Selecione o Tipo de Solo e informe a resistência empírica dentro da faixa permitida para o tipo escolhido.",
+      "Informe as dimensões das pranchadas/dormentes (mats) para distribuir a carga da sapata.",
+      "Confira se a pressão resultante está abaixo da resistência admissível do solo."
+    ]
+  },
+  "planos/TelaAmarracaoPlano.fxml": {
+    "titulo": "7. Amarração da Carga",
+    "resumo": "Detalhamento dos pontos de pega, eslingas, ângulos e esforços nos ramais.",
+    "topicos": [
+      "Configure os pontos de amarração, comprimento dos catetos/eslingas e fator de modo.",
+      "Verifique a tensão calculada em cada eslinga para garantir que esteja dentro da capacidade dos acessórios."
+    ]
+  },
+  "planos/TelaVistasPlano.fxml": {
+    "titulo": "8. Vistas do Plano",
+    "resumo": "Anexo de croquis, plantas e imagens das vistas aérea, frontal, lateral e perspectiva 3D.",
+    "topicos": [
+      "Anexe as imagens correspondentes a cada vista para compor as pranchas técnicas do PDF.",
+      "Prefira imagens nítidas (PNG ou JPG) em boa resolução para garantir legibilidade na impressão."
+    ]
+  },
+  "planos/TelaFinalizacaoPlano.fxml": {
+    "titulo": "9. Finalização do Plano",
+    "resumo": "Revisão final, pré-visualização, validação de regras de conclusão e emissão do relatório PDF.",
+    "topicos": [
+      "Use 'Pré-visualizar PDF' para abrir um rascunho temporário do relatório sem salvar nem encerrar o plano.",
+      "O botão 'Gerar PDF' valida todas as etapas obrigatórias, grava o plano como Concluído e exige Limiar de Segurança <= 100%.",
+      "Ative ou desative o cabeçalho/rodapé padrão conforme a necessidade do documento.",
+      "Após a geração final com sucesso, o plano fica salvo no histórico em 'Buscar Planos'."
+    ]
+  },
+  "gerenciamento/plano/TelaConsultarPlanos.fxml": {
+    "titulo": "Consultar Planos",
+    "resumo": "Busca, visualização, histórico de revisões, pacotes avulsos (.crane-plan) e emissão de PDF.",
+    "topicos": [
+      "Use os filtros laterais (sigla, guindaste, período, solicitante, executora, status) e pressione ENTER para buscar.",
+      "Use 'Importar' para trazer um plano avulso (.crane-plan) com guindaste, tabelas e imagens inclusos.",
+      "Clique no selo 'REV. INT | EXT' do card para abrir a linha do tempo com todas as revisões daquela sigla.",
+      "Ative o modo de edição (ícone de lápis) para gerar 'Nova Revisão', exportar (.crane-plan), duplicar, editar ou excluir."
+    ]
+  },
+  "gerenciamento/guindaste/TelaGerenciarGuindaste.fxml": {
+    "titulo": "Gerenciar Guindastes",
+    "resumo": "Consulta, importação/exportação avulsa e manutenção do catálogo de guindastes.",
+    "topicos": [
+      "Use '+ Novo' para cadastrar, 'Importar' para trazer um pacote .crane-rig ou ative o modo de edição (lápis) para exportar/editar/excluir cards.",
+      "Cada guindaste pode ter múltiplas tabelas de carga (com pontos parametrizados) e equipamentos vinculados."
+    ]
+  },
+  "gerenciamento/guindaste/TelaManipularGuindaste.fxml": {
+    "titulo": "Cadastro / Edição de Guindaste",
+    "resumo": "Preenchimento dos dados técnicos, descrições adicionais, tabelas de carga e equipamentos vinculados.",
+    "topicos": [
+      "Navegue pelas abas para preencher Dados Principais, Descrições Adicionais, Tabelas de Carga e Equipamentos.",
+      "Valores numéricos aceitam separador decimal com vírgula ou ponto."
+    ]
+  },
+  "gerenciamento/equipamento/TelaGerenciarEquipamento.fxml": {
+    "titulo": "Gerenciar Equipamentos",
+    "resumo": "Catálogo de acessórios de içamento disponíveis para os planos.",
+    "topicos": [
+      "Filtre por tipo, faixa de peso ou guindaste associado e pressione ENTER para buscar.",
+      "Ative o modo de edição (lápis) para liberar os botões de editar e excluir em cada card."
+    ]
+  },
+  "gerenciamento/equipamento/TelaManipularEquipamento.fxml": {
+    "titulo": "Cadastro / Edição de Equipamento",
+    "resumo": "Definição de tipo, descrição e peso unitário do acessório de içamento.",
+    "topicos": [
+      "Informe o peso unitário em kg com precisão, pois ele impacta diretamente o cálculo do Limiar de Segurança."
+    ]
+  },
+  "gerenciamento/empresas/TelaGerenciarEmpresa.fxml": {
+    "titulo": "Gerenciar Empresas",
+    "resumo": "Consulta e manutenção de empresas executoras e solicitantes.",
+    "topicos": [
+      "Filtre por razão social/nome, tipo de empresa ou estado e pressione ENTER para buscar.",
+      "Ative o modo de edição (lápis) para editar ou excluir empresas."
+    ]
+  },
+  "gerenciamento/responsavel/TelaGerenciarResponsavel.fxml": {
+    "titulo": "Gerenciar Responsáveis",
+    "resumo": "Cadastro de riggers e engenheiros responsáveis técnicos.",
+    "topicos": [
+      "Filtre por nome, registro ou função (Rigger / Engenheiro) e pressione ENTER para buscar.",
+      "Ative o modo de edição (lápis) para editar ou excluir um responsável."
+    ]
+  },
+  "gerenciamento/responsavel/TelaManipularResponsavel.fxml": {
+    "titulo": "Cadastro / Edição de Responsável",
+    "resumo": "Dados do profissional responsável técnico e imagem da assinatura para o PDF.",
+    "topicos": [
+      "Informe nome completo, registro profissional (ex.: CREA) e anexe a assinatura em PNG/JPG com fundo limpo."
+    ]
+  },
+  "parametros/TelaParametrosGeral.fxml": {
+    "titulo": "Parâmetros de Emissão",
+    "resumo": "Configuração de textos padrão e tipos de solo usados na emissão dos planos.",
+    "topicos": [
+      "Defina os intervalos de resistência mínima e máxima (kgf/cm²) para os tipos de solo disponíveis.",
+      "Ajuste os textos padrão utilizados na diagramação e emissão dos relatórios."
+    ]
+  },
+  "parametros/TelaLegendas.fxml": {
+    "titulo": "Legendas e Textos Padrão",
+    "resumo": "Personalização de legendas e observações padrão incluídas nos planos.",
+    "topicos": [
+      "Edite e salve os textos padrão que serão sugeridos automaticamente nos novos planos."
+    ]
+  },
+  "backup/TelaExportarBackup.fxml": {
+    "titulo": "Exportar Backup e Rede",
+    "resumo": "Geração manual, acesso aos backups automáticos rotativos (.crane) e configuração multiusuário.",
+    "topicos": [
+      "O sistema mantém automaticamente os últimos 5 backups diários na pasta 'backups_automaticos'.",
+      "Clique em 'Novo Backup' para escolher um local externo e exportar todos os dados e imagens.",
+      "No menu superior, use 'Rede / Banco' para alternar entre o banco local/portátil e um servidor PostgreSQL compartilhado na rede local (LAN)."
+    ]
+  },
+  "backup/TelaRestaurarBackup.fxml": {
+    "titulo": "Restaurar Backup",
+    "resumo": "Importação de um arquivo .crane para restaurar os dados do sistema.",
+    "topicos": [
+      "Atenção: a restauração substitui os dados atuais pelos dados do arquivo selecionado.",
+      "Um backup automático de segurança do estado atual é criado antes da sobreposição."
+    ]
+  },
+  "backup/TelaItensInativos.fxml": {
+    "titulo": "Itens Inativados",
+    "resumo": "Consulta e reativação de registros que foram desativados em vez de excluídos.",
+    "topicos": [
+      "Selecione um item inativo para restaurá-lo e torná-lo disponível novamente nos planos."
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="main" alignment="TOP_CENTER" prefHeight="720.0" prefWidth="250.0" styleClass="menus" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.moove.crane.controller.parametros.MenuParametrosEmissaoController">
+   <children>
+      <VBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="80.0" prefWidth="100.0" styleClass="logo_menu">
+         <children>
+            <ImageView fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="logo_menu">
+               <image>
+                  <Image url="@../../images/brand_logo.png" />
+               </image>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </ImageView>
+         </children>
+      </VBox>
+      <VBox>
+         <children>
+            <Separator scaleY="2.0" scaleZ="0.0" style="-fx-background-color: #000000;" />
+         </children>
+         <padding>
+            <Insets left="38.0" right="38.0" top="-13.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#clicarBotaoTelaInicial" prefHeight="48.0" prefWidth="95.0" styleClass="botoes_acoes">
+               <graphic>
+                  <ImageView fx:id="icon1" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/home.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnVoltar" mnemonicParsing="false" onAction="#clicarBotaoVoltar" prefHeight="48.0" prefWidth="95.0" styleClass="botoes_acoes">
+               <graphic>
+                  <ImageView fx:id="icon2" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/voltar.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets top="-8.0" />
+         </VBox.margin>
+      </HBox>
+      <Button fx:id="btnLegendas" alignment="BASELINE_LEFT" graphicTextGap="18.0" mnemonicParsing="false" onAction="#clicarBotaoLegendas" prefHeight="80.0" prefWidth="300.0" styleClass="botoes_menu_grande" text="LEGENDAS" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+         <graphic>
+            <ImageView fx:id="icoLegendas" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../images/legenda.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <padding>
+            <Insets left="12.0" />
+         </padding>
+      </Button>
+      <Button fx:id="btnConsideracoesGerais" alignment="BASELINE_LEFT" graphicTextGap="18.0" mnemonicParsing="false" onAction="#clicarBotaoConsideracoesGerais" prefHeight="80.0" prefWidth="300.0" styleClass="botoes_menu_grande" text="CONSIDERAÇÕES" textOverrun="CLIP" wrapText="true">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+         <cursor>
+            <Cursor fx:constant="OPEN_HAND" />
+         </cursor>
+         <graphic>
+            <ImageView fx:id="icoConsideracoesGerais" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../images/escudo.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <padding>
+            <Insets left="12.0" />
+         </padding>
+      </Button>
+      <Button fx:id="btnDireitosAutorais" alignment="BASELINE_LEFT" graphicTextGap="18.0" mnemonicParsing="false" onAction="#clicarBotaoDireitosAutorais" prefHeight="80.0" prefWidth="300.0" styleClass="botoes_menu_grande" text="DIREITOS AUTORAIS" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+         <graphic>
+            <ImageView fx:id="icoDireitosAutorais" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../images/autorais.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+   </children>
+</VBox>

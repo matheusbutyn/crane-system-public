@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.SearchableComboBox?>
+
+<VBox fx:id="main" alignment="TOP_CENTER" fillWidth="true" prefHeight="720.0" prefWidth="1030.0" spacing="14.0" styleClass="telas" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.moove.crane.controller.planos.TelaEstudoEmpiricoPlanoController">
+   <padding>
+      <Insets bottom="12.0" left="22.0" right="22.0" top="8.0" />
+   </padding>
+   <children>
+      <VBox fx:id="barraNavegacao" maxWidth="1360.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="44.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+               </padding>
+               <cursor>
+                  <Cursor fx:constant="DEFAULT" />
+               </cursor>
+               <children>
+                  <HBox alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="31.0" styleClass="barra_de_navegacao">
+                     <children>
+                        <Button fx:id="btnInicio" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#clicarBotaoInicio" prefHeight="25.0" prefWidth="25.0" styleClass="botao_barra_de_navegacao_clicavel">
+                           <graphic>
+                              <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
+                                 <image>
+                                    <Image url="@../../images/home_azul.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Button>
+                        <ImageView fx:id="icon1" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true" styleClass="botao_barra_de_navegacao" translateY="1.0">
+                           <image>
+                              <Image url="@../../images/ponta_flecha.png" />
+                           </image>
+                        </ImageView>
+                        <Button alignment="BASELINE_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" styleClass="botao_barra_de_navegacao_clicavel" text="ELABORAR PLANO" />
+                     </children>
+                     <padding>
+                        <Insets bottom="2.5" left="5.0" right="2.5" top="2.5" />
+                     </padding>
+                  </HBox>
+                  <Region minWidth="8.0" prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <HBox fx:id="hboxInformacoes" alignment="CENTER" maxHeight="-Infinity" maxWidth="450.0" minHeight="-Infinity" minWidth="180.0" prefHeight="40.0" prefWidth="360.0" spacing="10.0" styleClass="titulo_da_pagina" HBox.hgrow="SOMETIMES">
+                     <children>
+                        <Label fx:id="labelSiglaCabecalho" text="SIGLA_PLANO">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="labelMarginalCabecalho" text="MARGINAL_CAPA">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="labelDiaCabecalho" text="DIA_ABERTURA">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <Region minWidth="8.0" prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="tituloTela" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" styleClass="titulo_da_pagina" text="ESTUDO EMPÍRICO DO SOLO" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial Nova Cond Light" size="40.0" />
+                     </font>
+                     <padding>
+                        <Insets left="12.0" right="12.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <Separator style="-fx-background-color: #000000;">
+               <VBox.margin>
+                  <Insets bottom="0.0" top="6.0" />
+               </VBox.margin>
+            </Separator>
+         </children>
+      </VBox>
+
+      <HBox fx:id="botoesAvancar" alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="1360.0" minHeight="-Infinity" prefHeight="46.0" spacing="12.0">
+         <children>
+            <Label fx:id="info" maxWidth="500.0" style="-fx-font-family: 'Montserrat Bold'; -fx-font-size: 15px;" styleClass="caixa_resultado_da_busca" />
+            <Label styleClass="titulo_obrigatorio" text="* Campos obrigatórios para conclusão" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnSair" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#sairSemSalvar" prefHeight="42.0" style="-fx-font-size: 12.5px;" styleClass="botao_cancelar" text="CANCELAR" textFill="WHITE">
+               <padding>
+                  <Insets left="14.0" right="14.0" />
+               </padding>
+            </Button>
+            <Button fx:id="btnAvancar" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#avancarSecao" prefHeight="42.0" styleClass="button_elaborar" text="AVANÇAR" textFill="WHITE">
+               <padding>
+                  <Insets left="16.0" right="16.0" />
+               </padding>
+            </Button>
+         </children>
+         <padding>
+            <Insets left="2.0" right="2.0" />
+         </padding>
+      </HBox>
+
+      <ScrollPane fitToWidth="true" maxWidth="1360.0" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox alignment="TOP_CENTER" spacing="16.0" styleClass="background_normal">
+               <padding>
+                  <Insets bottom="22.0" left="20.0" right="20.0" top="18.0" />
+               </padding>
+               <children>
+
+                  <!-- BLOCO 1: SOLO E RESISTÊNCIA -->
+                  <VBox spacing="12.0" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <padding>
+                        <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="secao_formulario_titulo" text="1. TIPOLOGIA E RESISTÊNCIA ADMISSÍVEL DO SOLO" />
+                        <StackPane fx:id="inferiorTipoEquipamento" styleClass="card_inferior">
+                           <children>
+                              <VBox fx:id="painelNormalTipoSolo" spacing="12.0">
+                                 <children>
+                                    <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                                       <children>
+                                          <VBox prefWidth="520.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="titulo_filtro" text="Tipo do Solo*" />
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                   <children>
+                                                      <SearchableComboBox fx:id="comboboxTipoSolo" maxHeight="42.0" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" styleClass="caixa_texto" HBox.hgrow="ALWAYS">
+                                                         <padding>
+                                                            <Insets bottom="-2.0" left="-2.0" right="-2.0" top="-2.0" />
+                                                         </padding>
+                                                      </SearchableComboBox>
+                                                      <Button fx:id="btnCriarTipoSolo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#criarTipoSolo" prefHeight="40.0" prefWidth="40.0" styleClass="botao_editar">
+                                                         <graphic>
+                                                            <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../images/plus.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                         <cursor>
+                                                            <Cursor fx:constant="HAND" />
+                                                         </cursor>
+                                                      </Button>
+                                                      <Button fx:id="btnEditarTipoSolo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editarTipoSolo" prefHeight="40.0" prefWidth="40.0" styleClass="botao_editar">
+                                                         <graphic>
+                                                            <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../images/pencil.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                         <cursor>
+                                                            <Cursor fx:constant="HAND" />
+                                                         </cursor>
+                                                      </Button>
+                                                      <Button fx:id="btnExcluirTipoSolo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#excluirTipoSolo" prefHeight="40.0" prefWidth="40.0" styleClass="botao_excluir">
+                                                         <graphic>
+                                                            <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../images/trash_can.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                         <cursor>
+                                                            <Cursor fx:constant="HAND" />
+                                                         </cursor>
+                                                      </Button>
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefWidth="320.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="titulo_filtro" text="Resistência Empírica Adotada (kgf/cm²)*" />
+                                                <TextField fx:id="campoResistenciaSolo" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 2,50" styleClass="caixa_texto" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label minWidth="-Infinity" styleClass="titulo_filtro" text="Faixa de Tensão Admissível Típica:" />
+                                          <Label fx:id="labelTensaoAdmissivel" styleClass="titulo_filtro" text="0,0 kgf/cm²" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="4.0" left="8.0" right="8.0" top="4.0" />
+                                       </padding>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+
+                              <VBox fx:id="painelInsercaoTipoSolo" spacing="12.0" visible="false">
+                                 <children>
+                                    <VBox spacing="4.0">
+                                       <children>
+                                          <Label styleClass="titulo_filtro" text="Descrição do Novo Tipo de Solo*" />
+                                          <TextField fx:id="campoDescricaoTipoSolo" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: Turfa leve - Solo pantanoso" styleClass="caixa_texto" />
+                                       </children>
+                                    </VBox>
+                                    <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                                       <children>
+                                          <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="titulo_filtro" text="Resistência Padrão Mínima (kgf/cm²)*" />
+                                                <TextField fx:id="campoResistenciaMin" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 0,50" styleClass="caixa_texto" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="titulo_filtro" text="Resistência Padrão Máxima (kgf/cm²)*" />
+                                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                   <children>
+                                                      <TextField fx:id="campoResistenciaMax" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 1,00" styleClass="caixa_texto" HBox.hgrow="ALWAYS" />
+                                                      <Button fx:id="btnConfirmarTipo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#confirmarNovoTipoSolo" prefHeight="40.0" prefWidth="40.0" styleClass="botao_confirmar">
+                                                         <graphic>
+                                                            <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../images/check.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                         <cursor>
+                                                            <Cursor fx:constant="HAND" />
+                                                         </cursor>
+                                                      </Button>
+                                                      <Button fx:id="btnCancelar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelarNovoTipoSolo" prefHeight="40.0" prefWidth="40.0" styleClass="botao_excluir">
+                                                         <graphic>
+                                                            <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../images/cancelar.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </graphic>
+                                                         <cursor>
+                                                            <Cursor fx:constant="HAND" />
+                                                         </cursor>
+                                                      </Button>
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </VBox>
+
+                  <!-- BLOCO 2: SAPATAS -->
+                  <StackPane fx:id="sapatasStack" maxWidth="1.7976931348623157E308" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <children>
+                        <VBox spacing="12.0">
+                           <padding>
+                              <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                           </padding>
+                           <children>
+                              <Label fx:id="labelSapatas" styleClass="secao_formulario_titulo" text="2. REAÇÃO NAS SAPATAS" />
+                              <HBox spacing="14.0">
+                                 <children>
+                                    <VBox prefWidth="400.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label fx:id="quantidadeSapatas" styleClass="titulo_filtro" text="Quantidade de Sapatas*" />
+                                          <TextField fx:id="campoQtdSapatas" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 4" styleClass="caixa_texto" />
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="400.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label fx:id="cargaSapata" styleClass="titulo_filtro" text="Carga Máxima Estimada por Sapata:" />
+                                          <Label fx:id="labelCargaSapata" alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" style="-fx-font-size: 18px;" styleClass="borda_da_caixa_de_filtros" text="0,00 kg">
+                                             <padding>
+                                                <Insets bottom="4.0" left="12.0" right="12.0" top="4.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox fx:id="momentoDeCargaNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#direcionarAbaMomento" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha a capacidade na etapa 5 (Momento de Carga)" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="sapatasLancaParametrosNull1" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button fx:id="preenchaSapatas" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#direcionarAbaParametros" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha as sapatas e lança na etapa 4 (Parâmetros)" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="equipamentoNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#direcionarAbaEquipamentos" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha a carga na etapa 3 (Equipamentos)" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="guindasteNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#direcionarAbaGuindaste" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Selecione um guindaste na etapa 2 (Guindaste)" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </StackPane>
+
+                  <!-- BLOCO 3: MATS -->
+                  <StackPane fx:id="matsStack" style="-fx-border-width: 1.5;" styleClass="barra_de_navegacao">
+                     <children>
+                        <VBox spacing="12.0">
+                           <padding>
+                              <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="secao_formulario_titulo" text="3. DIMENSIONAMENTO MÍNIMO DE PRANCHADAS (MATS)" />
+                              <HBox spacing="14.0">
+                                 <children>
+                                    <VBox prefWidth="400.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="titulo_filtro" text="Área Mínima Requerida por Sapata:" />
+                                          <Label fx:id="labelAreaMats" alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" prefHeight="42.0" style="-fx-font-size: 18px;" styleClass="borda_da_caixa_de_filtros" text="0 m²">
+                                             <padding>
+                                                <Insets bottom="4.0" left="12.0" right="12.0" top="4.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="400.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="titulo_filtro" text="Dimensões Sugeridas dos Mats:" />
+                                          <Label fx:id="labelDimensoesMats" alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" prefHeight="42.0" style="-fx-font-size: 18px;" styleClass="borda_da_caixa_de_filtros" text="0 cm x 0 cm">
+                                             <padding>
+                                                <Insets bottom="4.0" left="12.0" right="12.0" top="4.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox fx:id="resistenciaNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#focarResistenciaEmpirica" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha a resistência empírica do solo acima" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="sapatasNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button fx:id="botaoPreencherSapatas" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#focarQtdSapatas" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha a quantidade de sapatas acima" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="momentoDeCargaNull1" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#direcionarAbaMomento" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha a capacidade na etapa 5 (Momento de Carga)" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="sapatasLancaParametrosNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                           <children>
+                              <Button fx:id="preenchaSapatas1" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#direcionarAbaParametros" prefHeight="110.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 22;" styleClass="botao_transparente_clicavel" text="Preencha as sapatas e lança na etapa 4 (Parâmetros)" textAlignment="CENTER" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </StackPane>
+
+               </children>
+            </VBox>
+         </content>
+         <styleClass>
+            <String fx:value="tabela_para_itens_em_geral" />
+            <String fx:value="filtro_scroll" />
+         </styleClass>
+         <padding>
+            <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+         </padding>
+      </ScrollPane>
+   </children>
+</VBox>

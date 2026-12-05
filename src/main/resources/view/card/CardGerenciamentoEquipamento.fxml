@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox fx:id="layoutCard" alignment="BASELINE_LEFT" fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="800.0" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.moove.crane.controller.card.CardEquipamentoController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card_busca" HBox.hgrow="ALWAYS">
+         <children>
+            <VBox alignment="CENTER_LEFT" HBox.hgrow="NEVER">
+               <children>
+                  <Label fx:id="cardTipoEquipamento" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="260.0" style="-fx-font-size: 17;" styleClass="titulo_card_guindaste" text="NULL" VBox.vgrow="NEVER">
+                     <padding>
+                        <Insets bottom="12.0" left="8.0" right="8.0" top="12.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets left="3.0" right="8.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+            <Separator minHeight="-Infinity" minWidth="-Infinity" orientation="VERTICAL" prefWidth="1.0" scaleZ="0.0" style="-fx-border-color: #00000000;">
+               <HBox.margin>
+                  <Insets bottom="-11.0" top="-11.0" />
+               </HBox.margin>
+            </Separator>
+            <VBox alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" HBox.hgrow="SOMETIMES">
+               <children>
+                  <Label minWidth="-Infinity" styleClass="titulo_card" text="DESCRIÇÃO:" />
+                  <Label fx:id="cardNomeEquipamento" maxWidth="1.7976931348623157E308" style="-fx-font-size: 19.5;" styleClass="nomes_card" text="null" />
+               </children>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </VBox>
+            <Region maxWidth="1.7976931348623157E308" HBox.hgrow="SOMETIMES" />
+            <Separator minHeight="-Infinity" minWidth="-Infinity" orientation="VERTICAL" prefWidth="1.0" style="-fx-border-color: #00000000;">
+               <HBox.margin>
+                  <Insets bottom="-11.0" top="-11.0" />
+               </HBox.margin>
+            </Separator>
+            <VBox alignment="BASELINE_LEFT" maxWidth="-Infinity" HBox.hgrow="SOMETIMES">
+               <children>
+                  <Label minWidth="-Infinity" styleClass="titulo_card" text="PESO:">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin></Label>
+                  <Label fx:id="cardPesoEquipamento" maxWidth="1.7976931348623157E308" minWidth="150.0" style="-fx-font-size: 19.5;" styleClass="nomes_card" text="null" />
+               </children>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </VBox>
+            <HBox fx:id="botoesEdicao" alignment="CENTER" prefHeight="200.0" spacing="10.0" visible="false">
+               <children>
+                  <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarEquipamento" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                     <graphic>
+                        <ImageView fx:id="iconeEditar" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
+                     </graphic>
+                     <cursor>
+                        <Cursor fx:constant="OPEN_HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btnExcluir" mnemonicParsing="false" onAction="#excluirEquipamento" prefHeight="42.0" prefWidth="42.0" styleClass="botao_excluir">
+                     <graphic>
+                        <ImageView fx:id="iconeExcluir" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
+                     </graphic>
+                     <cursor>
+                        <Cursor fx:constant="OPEN_HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+               <HBox.margin>
+                  <Insets left="12.0" />
+               </HBox.margin>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+   </padding>
+</HBox>

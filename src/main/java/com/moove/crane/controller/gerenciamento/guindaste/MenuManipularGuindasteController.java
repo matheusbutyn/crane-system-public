@@ -1,0 +1,80 @@
+package com.moove.crane.controller.gerenciamento.guindaste;
+
+import com.moove.crane.controller.alerta.AlertaPedirConfirmacaoController.AlertaPedirConfirmacaoDados;
+import com.moove.crane.state.ContextoApp;
+import com.moove.crane.utils.AlertaUtils;
+import com.moove.crane.utils.Navegador;
+import com.moove.crane.utils.UIUtils;
+
+import javafx.fxml.FXML;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+
+public class MenuManipularGuindasteController {
+
+    @FXML private ImageView icon1;
+    @FXML private ImageView icon2;
+    @FXML private VBox main;
+
+    @FXML private void initialize(){
+        main.getStylesheets().remove(UIUtils.darkTheme);
+        main.getStylesheets().remove(UIUtils.lightTheme);
+        if(ContextoApp.darkTheme){
+            main.getStylesheets().add(UIUtils.darkTheme);
+            UIUtils.inverterCor(icon1, true);
+            UIUtils.inverterCor(icon2, true);
+        }
+        else{
+            main.getStylesheets().add(UIUtils.lightTheme);
+        }
+    }
+    @FXML public void clicarBotaoInicio() {
+        AlertaPedirConfirmacaoDados alertaDados = new AlertaPedirConfirmacaoDados(
+            "Voltar ao Início",
+            "Tem certeza que deseja sair da tela sem salvar?",
+            "AVISO:",
+            null,
+            null,
+            "Todos os dados inseridos serão perdidos",
+            null,
+            null,
+            null
+        );
+        var telaAtiva = ContextoApp.getInstancia().getTelaManipularAtiva();
+        boolean pedirConfirmacao = telaAtiva == null || telaAtiva.temAlteracoes();
+        boolean confirmacao = !pedirConfirmacao || AlertaUtils.getInstancia().pedirConfirmacao(alertaDados);
+        if (confirmacao) {
+            ContextoApp.getInstancia().setGuindasteManipulado(null);
+            ContextoApp.getInstancia().setVoltarParaPlano(false);
+            Navegador.trocarTela("layout/MenuInicial.fxml", "layout/TelaInicial.fxml");
+        }
+    } 
+    @FXML
+    public void clicarBotaoVoltar() {
+        AlertaPedirConfirmacaoDados alertaDados = new AlertaPedirConfirmacaoDados(
+            "Voltar ao Início",
+            "Tem certeza que deseja sair da tela sem salvar?",
+            "AVISO:",
+            null,
+            null,
+            "Todos os dados inseridos serão perdidos",
+            null,
+            null,
+            null
+        );
+        var telaAtiva = ContextoApp.getInstancia().getTelaManipularAtiva();
+        boolean pedirConfirmacao = telaAtiva == null || telaAtiva.temAlteracoes();
+        boolean confirmacao = !pedirConfirmacao || AlertaUtils.getInstancia().pedirConfirmacao(alertaDados);
+        if (confirmacao) {
+            boolean voltarParaPlano = ContextoApp.getInstancia().getVoltarParaPlano();
+            ContextoApp.getInstancia().setGuindasteManipulado(null);
+            ContextoApp.getInstancia().setVoltarParaPlano(false);
+            if(voltarParaPlano && telaAtiva != null){
+                telaAtiva.textoCarregando();
+            }
+            else{
+                Navegador.trocarTela("gerenciamento/guindaste/MenuGerenciarGuindaste.fxml", "gerenciamento/guindaste/TelaGerenciarGuindaste.fxml");
+            }
+        }
+    }
+}

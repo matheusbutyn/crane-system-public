@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="main" fillWidth="true" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="900.0" styleClass="background_branco" stylesheets="@../../../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.moove.crane.controller.gerenciamento.guindaste.abas.AbaTabelasDeCargaController">
+   <children>
+      <Separator maxWidth="1.7976931348623157E308" style="-fx-background-color: #D9D9D9;" />
+      <StackPane alignment="TOP_RIGHT" styleClass="background_normal" VBox.vgrow="ALWAYS">
+         <children>
+            <ScrollPane fx:id="scrollPaneTabelasCarga" fitToHeight="true" fitToWidth="true" prefHeight="500.0" style="-fx-border-color: transparent;">
+               <content>
+                  <VBox style="-fx-background-color: #00000000;">
+                     <children>
+                        <FlowPane fx:id="flowPaneTabelasCarga" hgap="12.0" maxHeight="1.7976931348623157E308" prefHeight="500.0" style="-fx-border-color: transparent;" vgap="12.0" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="20.0" left="12.0" right="12.0" />
+                           </padding>
+                           <styleClass>
+                              <String fx:value="filtro_scroll_branco" />
+                              <String fx:value="background_normal" />
+                           </styleClass>
+                        </FlowPane>
+                     </children>
+                     <padding>
+                        <Insets top="76.0" />
+                     </padding>
+                  </VBox>
+               </content>
+               <styleClass>
+                  <String fx:value="background_normal" />
+                  <String fx:value="filtro_scroll_branco" />
+               </styleClass>
+            </ScrollPane>
+            <VBox alignment="TOP_RIGHT" fillWidth="false" maxHeight="0.0" maxWidth="0.0">
+               <StackPane.margin>
+                  <Insets right="22.0" top="12.0" />
+               </StackPane.margin>
+               <children>
+                  <HBox alignment="CENTER_RIGHT" fillHeight="false" maxHeight="55.0" maxWidth="410.0" spacing="10.0" styleClass="caixa_para_slider_de_zoom">
+                     <children>
+                        <HBox fx:id="caixaZoom" alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#resetaZoom" prefHeight="38.0" prefWidth="38.0" styleClass="botao_editar">
+                                 <graphic>
+                                     <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../../images/resetar_zoom.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                                 <cursor>
+                                    <Cursor fx:constant="OPEN_HAND" />
+                                 </cursor>
+                              </Button>
+                              <Slider fx:id="sliderZoom" blockIncrement="0.1" max="3.0" maxHeight="22.0" maxWidth="180.0" min="0.5" minHeight="22.0" minWidth="180.0" prefHeight="22.0" prefWidth="180.0" styleClass="slider_zoom" value="0.9">
+                                 <cursor>
+                                    <Cursor fx:constant="DEFAULT" />
+                                 </cursor>
+                              </Slider>
+                              <Button fx:id="btnNovaTabela" minHeight="38.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#criarNovaTabela" prefHeight="38.0" styleClass="button_main" text="CRIAR" textFill="WHITE">
+                                 <graphic>
+                                    <Label styleClass="mais_elaborar" text="+" textFill="WHITE">
+                                       <padding>
+                                          <Insets right="5.0" />
+                                       </padding>
+                                    </Label>
+                                 </graphic>
+                                 <effect>
+                                    <DropShadow height="56.17" radius="28.317500000000003" width="59.1" />
+                                 </effect>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <Button contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#fechaZoom" prefHeight="38.0" prefWidth="38.0" styleClass="botao_editar">
+                           <graphic>
+                              <Group fx:id="imagemFechaZoom">
+                                 <children>
+                                    <ImageView fitHeight="28.0" fitWidth="28.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../../images/ponta_flecha_branco.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </Group>
+                           </graphic>
+                           <cursor>
+                              <Cursor fx:constant="OPEN_HAND" />
+                           </cursor>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </children>
+   <padding>
+      <Insets top="8.0" />
+   </padding>
+</VBox>
