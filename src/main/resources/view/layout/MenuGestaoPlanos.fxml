@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="menuGestaoPlanos" alignment="TOP_CENTER" prefHeight="720.0" prefWidth="250.0" styleClass="menus" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cranesystem.crane.controller.layout.MenuGestaoPlanosController">
+   <children>
+      <VBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="80.0" styleClass="logo_menu">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="logo_menu">
+               <image>
+                  <Image url="@../../images/brand_logo.png" />
+               </image>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </ImageView>
+         </children>
+      </VBox>
+      <VBox>
+         <children>
+            <Separator scaleY="2.0" scaleZ="0.0" style="-fx-background-color: #000000;" />
+         </children>
+         <padding>
+            <Insets left="38.0" right="38.0" top="-13.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnInicio" mnemonicParsing="false" onAction="#clicarBotaoInicio" prefHeight="48.0" prefWidth="96.0" styleClass="botoes_acoes">
+               <graphic>
+                  <ImageView fx:id="icon2" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/home.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </Button>
+            <Button fx:id="btnVoltar" mnemonicParsing="false" onAction="#clicarBotaoVoltar" prefHeight="48.0" prefWidth="96.0" styleClass="botoes_acoes">
+               <graphic>
+                  <ImageView fx:id="icon1" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../images/voltar.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets top="-8.0" />
+         </VBox.margin>
+      </HBox>
+      <Button alignment="CENTER" graphicTextGap="18.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="300.0" styleClass="caixa_do_menu_gerenciar_itens" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+         <graphic>
+            <VBox alignment="CENTER" prefWidth="100.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                     <children>
+                        <Group fx:id="icone">
+                           <children>
+                              <ImageView fx:id="icon" fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../images/gestao.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                        </Group>
+                        <Label alignment="CENTER" contentDisplay="BOTTOM" text="GESTÃO DE ITENS">
+                           <HBox.margin>
+                              <Insets bottom="20.0" left="-1.0" top="21.0" />
+                           </HBox.margin>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <VBox fx:id="submenuItens" alignment="CENTER" maxWidth="-Infinity" prefWidth="200.0" spacing="7.4" styleClass="caixa_de_botoes">
+                     <children>
+                        <Button alignment="BASELINE_LEFT" contentDisplay="CENTER" mnemonicParsing="false" onAction="#clicarBotaoEquipamento" prefWidth="220.0" styleClass="botao_gerenciar_itens" text="EQUIPAMENTO">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Button>
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clicarBotaoGuindaste" prefWidth="220.0" styleClass="botao_gerenciar_itens" text="GUINDASTE" textAlignment="CENTER" />
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clicarBotaoEmpresas" prefWidth="220.0" styleClass="botao_gerenciar_itens" text="EMPRESAS" />
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clicarBotaoResponsavel" prefWidth="220.0" styleClass="botao_gerenciar_itens" text="RESPONSÁVEL" />
+                     </children>
+                     <padding>
+                        <Insets bottom="7.4" left="7.0" right="7.0" top="7.5" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </VBox>
+               </children>
+            </VBox>
+         </graphic>
+      </Button>
+   </children>
+</VBox>

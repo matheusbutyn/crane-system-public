@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="main" alignment="CENTER" fillWidth="false" prefHeight="720.0" prefWidth="1030.0" spacing="20.0" styleClass="telas" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cranesystem.crane.controller.planos.TelaAmarracaoPlanoController">
+   <children>
+      <VBox fx:id="barraNavegacao">
+         <children>
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="46.0" prefWidth="1000.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="2.5" left="2.5" right="2.5" top="2.5" />
+               </padding>
+               <cursor>
+                  <Cursor fx:constant="DEFAULT" />
+               </cursor>
+               <children>
+                  <HBox alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="31.0" styleClass="barra_de_navegacao">
+                     <children>
+                        <Button fx:id="btnInicio" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#clicarBotaoInicio" prefHeight="25.0" prefWidth="25.0" styleClass="botao_barra_de_navegacao_clicavel">
+                           <graphic>
+                              <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
+                                 <image>
+                                    <Image url="@../../images/home_azul.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Button>
+                        <ImageView fx:id="icon1" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true" styleClass="botao_barra_de_navegacao" translateY="1.0">
+                           <image>
+                              <Image url="@../../images/ponta_flecha.png" />
+                           </image>
+                        </ImageView>
+                        <Button alignment="BASELINE_LEFT" layoutX="65.0" layoutY="14.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" styleClass="botao_barra_de_navegacao_clicavel" text="ELABORAR PLANO" />
+                     </children>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets bottom="2.5" left="5.0" right="2.5" top="2.5" />
+                     </padding>
+                  </HBox>
+                  <Region minWidth="8.0" prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <HBox fx:id="hboxInformacoes" alignment="CENTER" maxHeight="-Infinity" maxWidth="450.0" minHeight="-Infinity" minWidth="180.0" prefHeight="40.0" prefWidth="360.0" spacing="10.0" styleClass="titulo_da_pagina" HBox.hgrow="SOMETIMES">
+                     <children>
+                        <Label fx:id="labelSiglaCabecalho" text="SIGLA_PLANO">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="labelMarginalCabecalho" text="MARGINAL_CAPA">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="labelDiaCabecalho" text="DIA_ABERTURA">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <Region minWidth="8.0" prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="tituloTela" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" styleClass="titulo_da_pagina" text="AMARRAÇÃO" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial Nova Cond Light" size="40.0" />
+                     </font>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets top="4.0" />
+               </VBox.margin>
+            </HBox>
+            <Separator style="-fx-background-color: #000000;">
+               <VBox.margin>
+                  <Insets bottom="0.0" top="6.0" />
+               </VBox.margin>
+            </Separator>
+         </children>
+      </VBox>
+      <HBox fx:id="botoesAvancar" alignment="CENTER_RIGHT" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="55.0" spacing="15.0">
+         <children>
+            <Label fx:id="info" maxWidth="500.0" style="-fx-font-family: 'Montserrat Regular'; -fx-font-size: 28;" styleClass="caixa_resultado_da_busca">
+               <font>
+                  <Font name="Arial Nova Cond Light" size="36.0" />
+               </font>
+            </Label>
+            <Region prefWidth="50.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnSair" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#sairSemSalvar" prefHeight="50.0" style="-fx-font-size: 13;" styleClass="botao_cancelar" text="CANCELAR" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Button>
+            <Button fx:id="btnAvancar" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#avancarSecao" prefHeight="50.0" styleClass="button_elaborar" text="AVANÇAR" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets bottom="-14.0" top="-10.0" />
+         </VBox.margin>
+         <padding>
+            <Insets bottom="2.5" left="2.5" right="2.5" top="2.5" />
+         </padding>
+      </HBox>
+      <VBox>
+         <children>
+            <StackPane>
+               <children>
+                  <VBox alignment="CENTER" spacing="25.0">
+                     <children>
+                        <Label prefWidth="6000.0" styleClass="titulo_obrigatorio" text="*Campo Obrigatório" />
+                        <VBox fx:id="stack1" style="-fx-border-width: 4;" styleClass="barra_de_navegacao">
+                           <children>
+                              <HBox alignment="CENTER" prefWidth="1000.0" spacing="40.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="340.0" prefWidth="340.0" styleClass="nada">
+                                       <children>
+                                          <StackPane>
+                                             <children>
+                                                <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="340.0" prefWidth="340.0" style="-fx-border-color: #000000;" styleClass="tabela_para_itens_em_geral">
+                                                   <children>
+                                                      <StackPane fx:id="painel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" translateX="2.0" translateY="2.0">
+                                                         <children>
+                                                            <ImageView fx:id="imagemLingada" fitHeight="336.0" fitWidth="336.0" pickOnBounds="true" preserveRatio="true" />
+                                                         </children>
+                                                      </StackPane>
+                                                   </children>
+                                                </Pane>
+                                                <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="340.0" prefWidth="340.0" styleClass="borda_imagem" />
+                                             </children>
+                                          </StackPane>
+                                       </children>
+                                    </Pane>
+                                    <VBox minHeight="340.0" spacing="12.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <VBox spacing="4.0">
+                                             <children>
+                                                <Label alignment="BOTTOM_LEFT" styleClass="titulo_filtro" text="Pontos de Pega*" />
+                                                <TextField fx:id="campoPontosPega" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 4" styleClass="caixa_texto" />
+                                             </children>
+                                          </VBox>
+                                          <VBox fx:id="vboxMedidaA" spacing="4.0">
+                                             <children>
+                                                <Label alignment="BOTTOM_LEFT" styleClass="titulo_filtro" text="A - Comprimento da Eslinga (m)*" />
+                                                <TextField fx:id="campoMedidaA" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 4,00" styleClass="caixa_texto" />
+                                             </children>
+                                          </VBox>
+                                          <VBox fx:id="vboxMedidaB" spacing="4.0">
+                                             <children>
+                                                <Label alignment="BOTTOM_LEFT" styleClass="titulo_filtro" text="B - Cateto Adjacente (m)*" />
+                                                <TextField fx:id="campoMedidaB" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 5,00" styleClass="caixa_texto" />
+                                             </children>
+                                          </VBox>
+                                          <VBox fx:id="vboxMedidaC" spacing="4.0">
+                                             <children>
+                                                <Label fx:id="labelMedidaC" alignment="BOTTOM_LEFT" styleClass="titulo_filtro" text="C - Cateto Adjacente/Raio (m)*" />
+                                                <TextField fx:id="campoMedidaC" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="42.0" promptText="Ex.: 6,00" styleClass="caixa_texto" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="20.0">
+                                 <children>
+                                    <Label alignment="CENTER" style="-fx-font-size: 22;" styleClass="titulo_filtro" text="Tensão em Cada Eslinga:" />
+                                    <Label fx:id="labelTensaoEslinga" alignment="CENTER" minWidth="-Infinity" style="-fx-font-size: 20;" styleClass="borda_da_caixa_de_filtros" text="0,0 kg">
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                       <padding>
+                                          <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                                 <padding>
+                                    <Insets left="20.0" right="20.0" />
+                                 </padding>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox fx:id="equipamentoNull" alignment="CENTER" style="-fx-background-radius: 10;" styleClass="background_branco">
+                     <children>
+                        <Button alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="445.0" mnemonicParsing="false" onAction="#direcionarAbaEquipamentos" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 30;" styleClass="botao_transparente_clicavel" text="Preencha a carga na aba Equipamentos" textAlignment="CENTER">
+                           <padding>
+                              <Insets top="20.0" />
+                           </padding>
+                        </Button>
+                     </children>
+                     <StackPane.margin>
+                        <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+                     </StackPane.margin>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+         </padding>
+         <styleClass>
+            <String fx:value="tabela_para_itens_em_geral" />
+            <String fx:value="background_normal" />
+         </styleClass>
+      </VBox>
+   </children>
+</VBox>

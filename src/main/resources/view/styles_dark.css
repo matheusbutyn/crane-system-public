@@ -1,0 +1,1707 @@
+.cabecalho_tabela_recentes{
+    -fx-font-size: 10px;
+}
+
+.texto{
+	-fx-font-family: 'Montserrat Bold';
+}
+.texto_cards_grande{
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 25;
+	-fx-text-fill: #777777 !important;
+}
+
+.text-field {
+    -fx-alignment: center-left !important;
+    -fx-padding: 0 14 0 14;
+}
+.text-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.text-area:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: #3d2cd7;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.tab-pane:focused > .tab-header-area {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.botoes_menu_plano_vermelho{
+	-fx-border-color: #db0008 !important;
+	-fx-border-width: 3 !important; 
+	-fx-padding: 3 !important;
+}
+.button_main{
+	-fx-border-color: #5a5a5a;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+	-fx-background-color: #3d2cd7;
+	-fx-cursor: hand;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 16px;
+	-fx-background-insets: 1.5;
+
+}
+.button_main:hover{
+	-fx-background-color: derive(#3d2cd7, -22%); 
+}
+
+.caixa_para_slider_de_zoom{
+    -fx-background-color: #303030;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 15px;
+	-fx-alignment: CENTER;
+	-fx-background-insets: 1.5;
+
+}
+
+.tabela_para_itens_em_geral{
+    -fx-border-color: #444444;
+	-fx-background-color: #1e1e1e;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+    -fx-text-fill: #e0e0e0;
+
+}
+.background_normal{
+	-fx-background-color: #111111;
+}
+.text-area .content {
+    -fx-cursor: default;
+}
+.tabela_para_itens_em_geral_dark{
+    -fx-border-color: #444444;
+	-fx-background-color: #2e2e2e;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+    -fx-text-fill: #e0e0e0;
+
+}
+.calendar-grid {
+    -fx-background-color: #35a1ff;
+}
+.calendar-header {
+    -fx-background-color: #1e1e1e;
+    -fx-base: #1e1e1e;
+    -fx-text-fill: white;
+}
+.date-picker-popup {
+    -fx-text-fill: white;
+    -fx-background-color: #1e1e1e;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 0;
+    -fx-alignment: CENTER;
+    -fx-spacing: 0;
+    -fx-padding: 1; 
+    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.2) , 12, 0.0 , 0 , 8 );
+}
+.date-picker .arrow-button {
+	-fx-background-color: #444444;
+	-fx-background-radius: 7;
+	-fx-border-radius: 7;
+	-fx-padding: 5 8 5 8;
+}
+.date-picker .arrow-button .arrow {
+	-fx-background-color: white;
+}
+
+.date-picker > .text-field {
+    -fx-alignment: center-left !important;
+	-fx-padding: 0 10 0 12 !important;
+	-fx-background-insets: 0 5 0 0;
+	-fx-background-color: #1e1e1e;
+    -fx-text-fill: white;
+    -fx-background-radius: 7;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #1e1e1e;
+    -fx-text-fill: white;
+}
+.date-picker .spinner-label {
+   -fx-text-fill: white;
+}
+
+
+.borda_imagem{
+    -fx-border-color: #5a5a5a;
+	-fx-background-color: transparent;
+    -fx-border-radius: 10;
+    -fx-border-width: 2.5;
+    -fx-background-insets: 2;
+}
+.borda_imagem_vermelho{
+    -fx-border-color: #db0008;
+	-fx-background-color: transparent;
+    -fx-border-radius: 10;
+    -fx-border-width: 2.5;
+    -fx-background-insets: 2;
+}
+.nada{
+	-fx-border-color: transparent;
+	-fx-background-color: transparent;
+}
+
+.restaurar_null{
+    -fx-border-color: #db0008;
+    -fx-background-color: #444444;
+    -fx-background-insets: 1.5;
+	-fx-background-radius: 14;
+    -fx-border-radius: 15;
+    -fx-border-width: 2;
+    -fx-background-insets: 2.5;
+}
+
+.restaurar{
+    -fx-border-color: #5a5a5a;
+    -fx-border-width: 2;
+    -fx-background-color: #444444;
+    -fx-background-insets: 1.5;
+	-fx-background-radius: 14;
+    -fx-border-radius: 15;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+}
+.nome_restaurar{
+    -fx-border-color: #5a5a5a;
+    -fx-border-width: 2;
+    -fx-background-color: #1e1e1e;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 20px;
+	-fx-background-insets: 1.5;
+	-fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+}
+.nome_backup{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 28px;
+}
+.mais_botao{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 55px;
+}
+.text-area .content {
+    -fx-cursor: default;
+}
+.botao_editar {
+	//-fx-border-color: #3d2cd7;
+    -fx-border-color: #5a5a5a;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-color: #3d2cd7;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+	-fx-cursor: hand;
+
+}
+.botao_editar:hover{
+	-fx-background-color: derive(#3d2cd7, +22%); 
+	-fx-border-color: derive(#3d2cd7, +22%); 
+}
+
+.flow_pane{
+	-fx-background-color: #242424;
+}
+
+.botao_confirmar {
+    //-fx-border-color: #00bf00;
+    -fx-border-color: #5a5a5a;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-color: #00bf00;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+
+	-fx-cursor: hand;
+
+}
+.botao_confirmar:hover{
+	-fx-background-color: derive(#00bf00, +22%); 
+	-fx-border-color: derive(#00bf00, +22%); 
+}
+
+.botao_salvar{
+    -fx-border-color: #5a5a5a;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+	-fx-background-color: #3d2cd7;
+	-fx-cursor: hand;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13;
+	-fx-background-insets: 1.5;
+
+}
+.botao_salvar:hover{
+	-fx-background-color: derive(#00bf00, +22%); 
+}
+.interruptor:selected .thumb-area {
+    -fx-background-color: #3d2cd7;
+}
+
+.button_acao{
+	-fx-border-color: #5a5a5a;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+	-fx-background-color: #35a1ff;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 12px;
+	-fx-background-insets: 1.5;
+
+	-fx-cursor: hand;
+	-fx-text-fill: #e0e0e0;
+
+}
+.button_acao:hover{
+	-fx-background-color: derive(#35a1ff, -12%); 
+}
+
+.button_secundario{
+	-fx-border-color: #5a5a5a;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+	-fx-background-color: #1e1e1e;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 12px;
+	-fx-background-insets: 1.5;
+
+	-fx-cursor: hand;
+
+}
+.button_secundario:hover{
+	-fx-background-color: derive(#1e1e1e, +18%); 
+}
+
+.menu_scroll{
+    -fx-border-color: #444444;
+    -fx-background-color: #444444;
+}
+
+.menu_scroll > .viewport{
+    -fx-border-color: #444444;
+    -fx-background-color: #444444;
+}
+
+.menu_scroll .scroll-bar:vertical {
+    -fx-background-color: #444444;
+}
+
+.menu_scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #8a8a8a;
+}
+
+.menu_scroll .scroll-bar:vertical .increment-button,
+.menu_scroll .scroll-bar:vertical .decrement-button {
+    -fx-background-color: #444444;
+    -fx-padding: 2px;
+}
+.titulo_filtro{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 14.5px;
+    -fx-text-fill: #e2e8f0;
+}
+
+.secao_formulario_titulo{
+    -fx-font-family: 'Montserrat Bold';
+    -fx-font-size: 13px;
+    -fx-text-fill: #8b7ff5;
+}
+
+.titulo_formulario{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 14.5px;
+    -fx-text-fill: #e2e8f0;
+}
+
+.botoes_filtro{
+    -fx-border-color: #444444;
+    -fx-background-color: #8a8a8a00;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.titulo_obrigatorio{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+//---------------------------------------------------------------------------------------
+.combobox_filtro{
+    -fx-border-color: #4a4f5a;
+    -fx-background-color: #26282e;
+	-fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-border-width: 1.5; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11.5px;
+    -fx-cursor: hand;
+    -fx-background-insets: 1;
+}
+.text-field.combobox_filtro {
+    -fx-cursor: text;
+}
+.combobox_filtro .combo-box{
+    -fx-padding: -2;
+    -fx-border-width: 0;
+}
+.combobox_filtro:hover{
+    -fx-border-color: #6b7280;
+	-fx-effect: dropshadow(three-pass-box, rgba(108, 92, 231, 0.14), 5, 0.2, 0, 0);
+}
+.combobox_filtro:focused,
+.text-field.combobox_filtro:focused {
+    -fx-border-color: #6c5ce7;
+    -fx-border-width: 1.8;
+    -fx-effect: dropshadow(three-pass-box, rgba(108, 92, 231, 0.25), 6, 0.2, 0, 0);
+}
+.combobox_filtro .list-cell, .combobox_filtro .text-field {
+    -fx-alignment: center-left !important;
+	-fx-padding: 0 10 0 10 !important;
+	-fx-background-color: #26282e;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-border-width: 1.5; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11;
+	-fx-background-insets: 2;
+}
+
+.combobox_filtro .combo-box-popup .list-cell {
+	-fx-background-color: #1e1e1e;
+	-fx-border-color: transparent;
+	-fx-padding: 4 10 4 10;
+	-fx-background-insets: 3 0 3 0;
+	-fx-border-width: 3 0 3 0; 
+    -fx-alignment: center-left !important;
+}
+.combobox_filtro .combo-box-popup .list-cell:hover {
+	-fx-cursor: hand;
+	-fx-background-color: derive(#1e1e1e, +16%); 
+}
+.combobox_filtro .combo-box-popup .list-view{
+    -fx-background-color: #303030;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 7;
+    -fx-background-radius: 5;
+    -fx-border-width: 2; 
+    -fx-padding: 3 6 3 6;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11;
+	-fx-background-insets: 1.5;
+    -fx-alignment: center-left !important;
+
+}
+//---------------------------------------------------------------------------------------
+.slider_zoom {
+    -fx-border-color: #5a5a5a;
+    -fx-background-color: #eeeeee;
+	-fx-background-radius: 13;
+	-fx-background-insets: 1.5;
+    -fx-border-radius:  15;
+	-fx-border-width: 2px;
+    -fx-border-insets: 0;
+}
+.slider_zoom .track {
+    -fx-background-color: derive(#eeeeee, -25%);
+    -fx-cursor: hand;
+}
+.slider_zoom .track:pressed{
+	-fx-cursor: closed_hand;
+}
+
+.slider_zoom:pressed .thumb{
+	-fx-background-color: derive(#3d2cd7, +30%), derive(#ffffff, +22%);
+}
+
+.slider_zoom .thumb{
+	-fx-background-radius: 50%, 50%;
+    -fx-background-insets: 0, 4.5px;
+    -fx-background-color: derive(#3d2cd7, +10%), #ffffff;
+    -fx-cursor: hand;
+}
+.slider_zoom .thumb:hover{
+    -fx-background-color: derive(#3d2cd7, +30%), derive(#ffffff, +22%);
+}
+.slider_zoom .thumb:pressed{
+	-fx-cursor: closed_hand;
+    -fx-background-color: derive(#3d2cd7, +30%), derive(#ffffff, +22%);
+}
+
+.range_slider .track {
+    -fx-background-color: #9f9f9f;
+}
+
+.range_slider .range-bar {
+    -fx-background-color: #777777;
+}
+
+.range_slider .low-thumb, 
+.range_slider .high-thumb {
+    -fx-background-radius: 50%, 50%;
+    -fx-background-insets: 0, 4px;
+    -fx-background-color: #3d2cd7, #ffffff;
+}
+
+.button_elaborar{
+    -fx-border-color: #5a5a5a;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8px;
+	-fx-background-color: #3d2cd7;
+	-fx-cursor: hand;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+	-fx-background-insets: 1.5;
+
+}
+.button_elaborar:hover{
+	-fx-background-color: derive(#3d2cd7, +22%); 
+}
+
+.mais_elaborar{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 30px;
+	-fx-text-fill: #1e1e1e;
+}
+.tela_scroll{
+    -fx-border-color: #1e1e1e;
+    -fx-background-color: #1e1e1e;
+}
+
+.tela_scroll > .viewport{
+    -fx-border-color: #1e1e1e;
+    -fx-background-color: #1e1e1e;
+}
+
+.tela_scroll .scroll-bar:vertical {
+    -fx-background-color: #1e1e1e;
+}
+
+.tela_scroll .scroll-bar:vertical .increment-button,
+.tela_scroll .scroll-bar:vertical .decrement-button {
+    -fx-background-color: #1e1e1e;
+    -fx-padding: 5px;
+}
+.tela_scroll .list-cell:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+.tela_scroll .list-cell{
+    -fx-background-color: transparent;
+}
+.tela_scroll .list-view, .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+}
+
+.tela_scroll .list-view .list-cell:filled:selected, 
+.tela_scroll .list-view .list-cell:filled:hover,
+.tela_scroll .list-view .list-cell:filled:selected:focused {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+}
+.card_busca{
+    -fx-background-color: #2b2b2b; 
+    -fx-background-radius: 8;
+    -fx-border-color: #666666;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+
+}
+.card_busca .label {
+    -fx-text-fill: #e0e0e0 !important;
+    -fx-opacity: 1.0;
+}
+
+.cards_telas{
+    -fx-background-color: #1e1e1e; 
+    -fx-background-radius: 8;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+
+}
+.cards_telas .label {
+    -fx-text-fill: #e0e0e0 !important;
+    -fx-opacity: 1.0;
+}
+.nomes_card{
+    -fx-font-family: 'Montserrat Regular';
+	-fx-font-size: 18px;
+	-fx-text-fill: #e0e0e0;
+}
+.botao_excluir {
+    -fx-border-color: #5a5a5a;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-color: #dd0000;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+	-fx-cursor: hand;
+    -fx-font-family: 'Montserrat Bold';
+    -fx-text-fill: #ffffff;
+
+}
+.botao_excluir:hover{
+	-fx-background-color: derive(#dd0000, +22%); 
+}
+.botao_cancelar {
+    -fx-border-color: #5a5a5a;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-color: transparent;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+	-fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(140, 140, 140, 0.5), 5, 0.5, 0, 0);
+
+}
+
+.confirmar_exclusao{
+    -fx-border-color: #EE0000;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-color: #EE0000;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-alignment: center;
+    -fx-background-insets: 1.5;
+
+}
+.negar_exclusao{
+    -fx-border-color: #444444;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-color: #444444;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-alignment: center;
+    -fx-background-insets: 1.5;
+
+}
+.descricao_form{
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 20px;
+
+}
+
+//-----------------------
+
+.text-field.caixa_texto,
+.text-field.caixa_texto_null {
+    -fx-alignment: center-left !important;
+    -fx-padding: 0 14 0 14 !important;
+    -fx-cursor: text;
+}
+
+.caixa_texto{
+	-fx-cursor: hand;
+    -fx-background-color: #26282e;
+    -fx-border-color: #4a4f5a;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: -2;
+    -fx-border-width: 1.5; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13.5px;
+    -fx-text-fill: #f1f5f9;
+    -fx-prompt-text-fill: #788296;
+	-fx-background-insets: 1;
+}
+.caixa_texto:hover{
+    -fx-border-color: #6b7280;
+	-fx-effect: dropshadow(three-pass-box, rgba(108, 92, 231, 0.14), 8, 0.2, 0, 1);
+}
+.caixa_texto:focused,
+.text-field.caixa_texto:focused {
+    -fx-background-color: #2d3039;
+    -fx-border-color: #6c5ce7;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(three-pass-box, rgba(108, 92, 231, 0.30), 10, 0.2, 0, 1);
+}
+
+.caixa_texto .list-cell, .caixa_texto .text-field {
+    -fx-alignment: center-left !important;
+	-fx-padding: 0 14 0 14 !important;
+	-fx-background-color: #26282e;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-border-width: 1.5; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13.5px;
+    -fx-prompt-text-fill: #788296;
+	-fx-background-insets: 1;
+}
+.caixa_texto:focused .list-cell, .caixa_texto .text-field:focused {
+    -fx-background-color: #2d3039;
+}
+
+.caixa_texto .combo-box-popup .list-cell {
+	-fx-background-color: #26282e;
+	-fx-border-color: transparent;
+	-fx-padding: 8 14 8 14;
+	-fx-background-insets: 2 0 2 0;
+	-fx-border-width: 2 0 2 0; 
+    -fx-alignment: center-left !important;
+}
+.caixa_texto .combo-box-popup .list-cell:hover {
+	-fx-cursor: hand;	
+	-fx-background-color: #363945; 
+}
+.caixa_texto .combo-box-popup .list-view{
+    -fx-background-color: #26282e;
+    -fx-border-color: #4a4f5a;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-border-width: 1.5; 
+    -fx-padding: 4 6 4 6;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13.5px;
+	-fx-background-insets: 1;
+    -fx-alignment: center-left !important;
+}
+
+//-----------------------
+.caixa_texto_null{
+    -fx-background-color: #362426;
+    -fx-border-color: #ef4444;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: -2;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13.5px;
+    -fx-prompt-text-fill: #94a3b8;
+	-fx-background-insets: 1.5;
+}
+.caixa_texto_null:focused,
+.text-field.caixa_texto_null:focused {
+    -fx-background-color: #3d272a;
+    -fx-border-color: #ef4444;
+    -fx-effect: dropshadow(three-pass-box, rgba(239, 68, 68, 0.28), 10, 0.2, 0, 1);
+}
+.caixa_texto_null .list-cell, .caixa_texto_null .text-field {
+    -fx-alignment: center-left !important;
+	-fx-padding: 0 14 0 14 !important;
+	-fx-background-color: #362426;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-border-width: 1.5; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13.5px;
+	-fx-background-insets: 1.5;
+}
+
+.caixa_texto_null .combo-box-popup .list-cell {
+	-fx-background-color: #26282e;
+	-fx-border-color: transparent;
+	-fx-padding: 8 14 8 14;
+	-fx-background-insets: 2 0 2 0;
+	-fx-border-width: 2 0 2 0; 
+    -fx-alignment: center-left !important;
+}
+.caixa_texto_null .combo-box-popup .list-cell:hover {
+	-fx-cursor: hand;
+	-fx-background-color: #45272a; 
+}
+.caixa_texto_null .combo-box-popup .list-view{
+    -fx-background-color: #26282e;
+    -fx-border-color: #ef4444;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-border-width: 1.5; 
+    -fx-padding: 4 6 4 6;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13.5px;
+	-fx-background-insets: 1;
+    -fx-alignment: center-left !important;
+}
+//-----------------------
+
+.logo_menu{
+	-fx-alignment: CENTER;
+	-fx-pref-width: 200px;
+	-fx-pref-height: 80px;
+	-fx-padding: 16px;             
+    -fx-border-insets: 16px;    
+    -fx-background-insets: 16px;
+}
+
+.botao_gerenciar_itens{
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-graphic-text-gap: 7px;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 5;
+    -fx-pref-height: 70;
+    -fx-pref-width: 200;
+    -fx-max-width: 200;
+	-fx-background-insets: 1.5;
+	-fx-cursor: hand;
+	
+}
+.botao_gerenciar_itens:hover{
+	-fx-background-color: derive(#1e1e1e, +18%); 
+}
+
+.caixa_do_menu_gerenciar_itens{
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-graphic-text-gap: 7px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 4;
+    -fx-pref-height: 70;
+    -fx-pref-width: 200;
+	-fx-background-insets: 1.5;
+
+}
+
+.botoes_menu_grande{
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 4;
+    -fx-pref-height: 70;
+    -fx-pref-width: 200;
+	-fx-background-insets: 1.5;
+	-fx-text-fill: #e0e0e0;
+
+}
+.botoes_menu_grande:hover{
+	-fx-background-color: derive(#1e1e1e, +18%); 
+}
+
+.botoes_menu_grande_selecionado{
+    -fx-background-color: #3d2cd7;
+    -fx-text-fill: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 4;
+    -fx-pref-height: 70;
+    -fx-pref-width: 200;
+	-fx-background-insets: 1.5;
+
+}
+
+.botoes_menu_plano{
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 4 8 4 8;
+    -fx-pref-height: 38;
+	-fx-min-height: 34;
+    -fx-max-height: infinity;
+    -fx-pref-width: 200;
+	-fx-background-insets: 1.5;
+	-fx-text-fill: #e0e0e0;
+
+}
+.botoes_menu_plano:hover{
+	-fx-background-color: derive(#1e1e1e, +18%); 
+}
+
+.botoes_menu_plano_pesquisar{
+    -fx-background-color: #35a1ff;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 4 8 4 8;
+    -fx-pref-height: 38;
+    -fx-min-height: 34;
+    -fx-max-height: infinity;
+    -fx-pref-width: 200;
+	-fx-background-insets: 1.5;
+
+}
+.botoes_menu_plano_pesquisar:hover{
+	-fx-background-color: derive(#35a1ff, +18%); 
+}
+
+
+.botao_novo_plano_menu{
+    -fx-background-color: #35a1ff;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-cursor: hand;
+	-fx-background-insets: 1.5;
+	-fx-padding: 14;
+	-fx-graphic-text-gap: 14px;
+    -fx-alignment: BASELINE_LEFT;
+	-fx-pref-height: 50;
+    -fx-pref-width: 200;
+	-fx-max-height: 50;
+	-fx-min-height: 50;
+
+}
+.botao_novo_plano_menu:hover{
+	-fx-background-color: derive(#35a1ff, -12%); 
+}
+
+.botoes_acoes{
+	-fx-background-color: #35a1ff;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+	-fx-background-insets: 1.5;
+	-fx-pref-height: 50;
+    -fx-pref-width: 95;
+}
+.botoes_acoes:hover{
+	-fx-background-color: derive(#35a1ff, -12%);
+}
+
+.caixa_de_botoes{
+    -fx-background-color: #303030;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 5;
+    -fx-background-radius: 4;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+	-fx-background-insets: 1.5;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #242424;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: #242424;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #242424;
+}
+
+.guia .tab {
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+	-fx-padding: 5px;
+    -fx-border-insets: 2px;
+    -fx-background-insets: 3px;
+    -fx-background-color: #3a3a3a;
+	-fx-border-color: #5a5a5a;
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+    -fx-cursor: hand;  
+	-fx-border-width: 2; 
+}
+
+.guia .tab:hover{
+	-fx-background-color: derive(#444444, -12%); 
+}
+
+.guia .tab:selected {
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+	-fx-padding: 5px;
+    -fx-border-insets: 2px;
+    -fx-background-insets: 3px;
+    -fx-background-color: #3d2cd7;
+    -fx-border-color: #5a5a5a;
+    -fx-font-size: 13px;
+	-fx-border-width: 2; 
+}
+
+.guia .tab:selected .tab-label {
+    -fx-text-fill: #1e1e1e;
+}
+
+.guia_null .dadosPrincipaisTab {
+	-fx-border-width: 2; 
+	-fx-padding: 4px;
+	-fx-border-color: #db0008;
+	
+}
+.guia_null .dadosPrincipaisTab:selected{
+	-fx-border-width: 2; 
+	-fx-padding: 4px;
+	-fx-border-color: #db0008;
+	
+}
+
+.guia .tab:focus {
+
+}
+
+.titulo_da_pagina{
+    -fx-background-color: #303030;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 15px;
+	-fx-alignment: CENTER;
+	-fx-background-insets: 1.5;
+}
+
+.telas{
+	-fx-background-color: #1e1e1e;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-alignment: TOP_CENTER;
+	-fx-padding: 40; 
+	-fx-fill-width: TRUE;
+	-fx-pref-height: 720;
+    -fx-pref-width: 1030;
+    -fx-spacing: 30px;
+}
+
+.menus{
+	-fx-background-color: #444444;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-alignment: TOP_CENTER;
+	-fx-padding: 2px; 
+	-fx-fill-width: TRUE;
+	-fx-spacing: 12px;
+
+}
+
+.menu_elaborar_plano{
+	-fx-spacing: 6px;
+	-fx-padding: 6px 12px 10px 12px;
+}
+
+.barra_de_navegacao{
+	-fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+	-fx-font-family: 'Montserrat Bold';
+	-fx-background-insets: 1.5;
+}
+.background_branco{
+	-fx-background-color: #242424;
+}
+.barra_de_navegacao_borda_vermelho{
+	-fx-background-color: #1e1e1e;
+    -fx-border-color: #db0008;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+	-fx-font-family: 'Montserrat Bold';
+	-fx-background-insets: 1.5;
+}
+.botao_barra_de_navegacao_clicavel{
+	-fx-background-color: #8a8a8a00;
+	-fx-font-size: 12px;
+	-fx-cursor: hand;
+	-fx-font-family: 'Montserrat Bold';
+}
+.botao_barra_de_navegacao_clicavel:hover{
+	-fx-effect: dropshadow(three-pass-box, rgba(140, 140, 140, 0.8), 20, 0.5, 0, 0);
+}
+
+.botao_transparente_clicavel{
+	-fx-background-color: #8a8a8a00;
+	-fx-font-size: 12px;
+	-fx-cursor: hand;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-text-fill: #888888;
+}
+.botao_transparente_clicavel:hover{
+	-fx-effect: dropshadow(three-pass-box, rgba(120, 120, 120, 0.8), 10, 0.5, 0, 0);
+}
+
+.titulo_caixa_de_texto{
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 32
+}
+
+.parametros_caixa_de_texto{
+	-fx-font-family: 'Montserrat Regular';
+	-fx-font-size: 13;
+	-fx-cursor: default;
+}
+.parametros_caixa_de_texto .content{
+	-fx-cursor: default;
+}
+.parametros_caixa_de_texto_editando,
+.parametros_caixa_de_texto_editando .content{
+	-fx-cursor: text;
+}
+.parametros_caixa_de_texto:focus{
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13;
+	-fx-background-color: #444444;	
+}
+
+.botoes_menu_gerenciar_itens{
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 28;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 30px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 16;
+    -fx-pref-height: 200;
+    -fx-pref-width: 410;
+    -fx-min-width: 410;
+	-fx-background-insets: 1.5;
+
+}
+.botoes_menu_gerenciar_itens:hover{
+	-fx-background-color: derive(#1e1e1e, +22%); 
+}
+
+.caixa_resultado_da_busca{
+	-fx-background-color: #2b2d35;
+    -fx-border-color: #454954;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-border-width: 1.5; 
+    -fx-padding: 6 14 6 14;
+    -fx-font-size: 16;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-background-insets: 1;
+}
+
+.titulo_card{
+	-fx-font-size: 16;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-text-fill: #e0e0e0;
+}
+.texto_bold_card_guindaste{
+	-fx-font-size: 18;
+	-fx-font-family: 'Montserrat Bold';
+}
+.titulo_card_guindaste{
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 22;
+	-fx-alignment: CENTER;
+	-fx-background-insets: 1.5;
+	-fx-text-fill: #e0e0e0;
+
+}
+.button_anexar,
+.abrir_arquivo{
+	-fx-cursor: hand;
+    -fx-background-color: #1e1e1e; 
+    -fx-background-radius: 8;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+
+}
+.button_anexar:hover,
+.abrir_arquivo:hover{
+	-fx-background-color: derive(#1e1e1e, +18%); 
+}
+
+.card_equipvinculados{
+	-fx-font-size: 12;
+	-fx-font-family: 'Montserrat Bold';
+    -fx-background-color: white; 
+    -fx-border-color: #5a5a5a;
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+    -fx-cursor: hand;
+}
+.card_equipvinculados:hover{
+	-fx-background-color: derive(#1e1e1e, +18%); 
+}
+
+.card_equipvinculados .label {
+    -fx-text-fill: #e0e0e0 !important;
+    -fx-opacity: 1.0;
+}
+
+.equipvinculados .list-cell:filled:selected .card_equipvinculados,
+.equipvinculados .list-cell:filled:selected .texto_equipvinculados {
+    -fx-background-color: #3d2cd7;
+	-fx-text-fill: #e0e0e0 !important;
+}
+
+.texto_equipvinculados{
+    -fx-font-family: 'Montserrat Regular';
+	-fx-font-size: 14
+}
+
+.borda_dos_filtros{
+	-fx-font-size: 12;
+	-fx-font-family: 'Montserrat Bold';
+    -fx-border-color: #5a5a5a;
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+    -fx-cursor: hand;
+}
+
+.borda_da_caixa_de_filtros{
+    -fx-border-color: #303030;
+    -fx-background-color: #303030;
+    -fx-background-radius: 13;
+    -fx-border-radius: 15;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+}
+
+
+
+.filtro_scroll_branco .scroll-bar:vertical {
+    -fx-background-color: #303030;
+}
+
+.filtro_scroll_branco .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #8a8a8a;
+}
+
+.filtro_scroll_branco .scroll-bar:vertical .increment-button,
+.filtro_scroll_branco .scroll-bar:vertical .decrement-button {
+    -fx-background-color: #303030;
+    -fx-padding: 1px;
+}
+
+.filtro_scroll_branco .scroll-bar:horizontal {
+    -fx-background-color: #303030;
+}
+
+.filtro_scroll_branco .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #8a8a8a;
+}
+
+.filtro_scroll_branco .scroll-bar:horizontal .increment-button,
+.filtro_scroll_branco .scroll-bar:horizontal .decrement-button {
+    -fx-background-color: #303030;
+    -fx-padding: 1px;
+}
+
+
+.filtro_scroll > .viewport{
+    -fx-border-color: #303030;
+    -fx-background-color: #303030;
+}
+
+.filtro_scroll .scroll-bar:vertical {
+    -fx-background-color: #303030;
+}
+
+.filtro_scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #8a8a8a;
+}
+
+.filtro_scroll .scroll-bar:vertical .increment-button,
+.filtro_scroll .scroll-bar:vertical .decrement-button {
+    -fx-background-color: #303030;
+    -fx-padding: 1px;
+}
+.filtro_scroll .scroll-bar:horizontal {
+    -fx-background-color: #303030;
+}
+
+.filtro_scroll .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #8a8a8a;
+}
+
+.filtro_scroll .scroll-bar:horizontal .increment-button,
+.filtro_scroll .scroll-bar:horizontal .decrement-button {
+    -fx-background-color: #303030;
+    -fx-padding: 1px;
+}
+
+.filtros_titulo{
+    -fx-background-color: #303030;
+    -fx-border-color:  #393939;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11;
+	-fx-background-insets: 1.5;
+	-fx-cursor: hand;
+}
+.filtros_titulo:hover{
+	-fx-background-color: derive(#303030, +18%); 
+}
+.caixinhas_filtros{
+	-fx-background-color: #2b2b2b;
+    -fx-border-color:  #2b2b2b;
+    -fx-border-width: 0; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11;
+}
+
+.filtro_selecionavel{
+    -fx-border-color: #5a5a5a;
+    -fx-background-color: #1e1e1e;
+	-fx-border-radius: 7;
+    -fx-background-radius: 5;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-background-insets: 1.5;
+}
+.filtro_selecionavel:hover{
+	-fx-background-color: derive(#1e1e1e, +22%); 
+}
+
+.filtro_selecionavel_selecionado{
+    -fx-border-color: #5a5a5a;
+    -fx-background-color: #3d2cd7;
+    -fx-text-fill: #1e1e1e;
+	-fx-border-radius: 7;
+    -fx-background-radius: 5;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-background-insets: 1.5;
+}
+	
+.caixa_azul{
+    -fx-border-color: #5a5a5a;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 10;
+	-fx-background-color: #3d2cd7;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 13px;
+	-fx-background-insets: 1.5;
+
+}
+
+.botoes_da_caixa_azul{
+	-fx-font-size: 13;
+	-fx-font-family: 'Montserrat Bold';
+    -fx-border-color: #5a5a5a;
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-background-insets: 1.5;
+    -fx-cursor: hand;
+}
+.botoes_da_caixa_azul:hover{
+	-fx-background-color: derive(#1e1e1e, +22%); 
+}
+
+.card_alerta_generico{
+    -fx-background-color: #2b2b2b; 
+    -fx-background-radius: 8;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-border-width: 5;
+    -fx-background-insets: 4.5;
+    -fx-effect: dropshadow(three-pass-box, rgba(150, 150, 150, 0.8), 18, 0.8, 0, 0);
+}
+
+.botao_sim{
+	-fx-background-color: #35a1ff;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 25px;
+    -fx-cursor: hand;
+	-fx-background-insets: 1.5;
+}
+.botao_sim:hover{
+	-fx-background-color: derive(#35a1ff, -12%);
+}
+
+.botao_nao{
+	-fx-background-color: #1e1e1e;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 25px;
+    -fx-cursor: hand;
+	-fx-background-insets: 1.5;
+
+}
+.botao_nao:hover{
+	-fx-background-color: derive(#1e1e1e, -12%);
+}
+
+.interruptor {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color:  #1e1e1e;
+    -fx-font-size: 14;
+	-fx-font-family: 'Montserrat Bold';
+	-fx-background-insets: 1.5;
+}
+.info_guindaste_plano{
+    -fx-font-family: 'Montserrat Regular';
+	-fx-font-size: 18px;
+
+}
+
+
+.botoes_menu_plano_selecionado{
+    -fx-background-color: #3d2cd7;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #5a5a5a;
+    -fx-border-radius: 10;
+    -fx-background-radius: 8;
+    -fx-border-width: 2; 
+    -fx-font-family: 'Montserrat Bold';
+	-fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7px;
+    -fx-alignment: BASELINE_LEFT;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-padding: 4 8 4 8;
+	-fx-min-height: 34;
+    -fx-max-height: infinity;
+    -fx-pref-height: 38;
+    -fx-pref-width: 200;
+	-fx-background-insets: 1.5;
+
+}
+
+.tabela_carga_guindaste{
+    -fx-background-color: #1e1e1e;
+	-fx-border-color: #5a5a5a;
+	-fx-border-radius: 10;
+	-fx-background-radius: 8;
+	-fx-border-width: 2; 
+	-fx-scale-x: 1;
+    -fx-scale-y: 1;
+	-fx-padding: 5;
+	-fx-background-insets: 1.5;
+
+}
+
+.tabela_carga_plano{
+    -fx-background-color: #1e1e1e;
+    -fx-cursor: hand;
+	-fx-border-color: #5a5a5a;
+	-fx-border-radius: 10;
+	-fx-background-radius: 8;
+	-fx-border-width: 2; 
+	-fx-scale-x: 1;
+    -fx-scale-y: 1;
+	-fx-padding: 5;
+	-fx-background-insets: 1.5;
+
+}
+.tabela_carga_plano:hover{
+	-fx-effect: dropshadow(three-pass-box, rgba(20, 20, 20, 0.8), 15, 0.5, 0, 0);
+}
+.tabela_carga_plano_focado{
+    -fx-background-color: #1e1e1e;
+	-fx-border-color: #3d2cd7;
+	-fx-border-radius: 10;
+	-fx-background-radius: 8;
+	-fx-border-width: 5; 
+	-fx-scale-x: 1;
+    -fx-scale-y: 1;
+	-fx-padding: 5;
+	-fx-background-insets: 2.5;
+
+}
+
+.root,
+.label,
+.text,
+.text-field,
+.text-area,
+.combo-box,
+.list-cell,
+.table-view,
+.table-cell,
+.check-box,
+.radio-button,
+.toggle-button,
+.slider,
+.tab,
+.menu-button,
+.choice-box {
+    -fx-text-fill: #e0e0e0;
+}
+
+.text-field{
+	-fx-prompt-text-fill: #555555;
+}
+.text-field:focus-within{
+	-fx-prompt-text-fill: transparent;
+}
+.text-area .content {
+    -fx-background-color: #303030;
+}
+
+.combo-box-base,
+.choice-box,
+.text-input {
+    -fx-text-fill: #e0e0e0;
+}
+
+.combo-box-base .list-cell {
+    -fx-text-fill: #e0e0e0;
+}
+
+.combo-box-popup .list-view,
+.combo-box-popup .list-cell {
+    -fx-background-color: #303030;
+    -fx-text-fill: #e0e0e0;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #444444;
+    -fx-text-fill: #e0e0e0;
+}
+
+.list-view,
+.table-view,
+.table-view .virtual-flow,
+.tree-view,
+.tree-cell {
+    -fx-background-color: #242424;
+    -fx-control-inner-background: #242424;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.separator .line {
+    -fx-border-color: #555555;
+}
+
+.tooltip {
+    -fx-background-color: #303030;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #666666;
+}
+
+.context-menu {
+    -fx-background-color: #2b2b2b;
+    -fx-border-color: #555555;
+}
+
+.context-menu .menu-item > .label {
+    -fx-text-fill: #e0e0e0;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: #444444;
+}
+
+.root,
+.label,
+.text,
+.text-field,
+.text-area,
+.combo-box,
+.combo-box-base,
+.choice-box,
+.list-cell,
+.table-view,
+.table-cell,
+.check-box,
+.radio-button,
+.toggle-button,
+.slider,
+.tab,
+.tab-label,
+.menu-button,
+.menu-item,
+.button,
+.tooltip,
+.context-menu {
+    -fx-text-fill: #e0e0e0;
+}
+
+.text-field,
+.text-area,
+.combo-box-base,
+.choice-box {
+    -fx-text-fill: #e0e0e0;
+    
+}
+
+.text-field .text,
+.text-area .text,
+.combo-box .list-cell,
+.combo-box .text-field,
+.choice-box .label {
+    -fx-text-fill: #e0e0e0;
+}
+
+
+.button_acao,
+.botoes_menu_plano_pesquisar,
+.botao_novo_plano_menu,
+.botoes_acoes,
+.botao_sim {
+    -fx-background-color: #35a1ff;
+    -fx-text-fill: #e0e0e0;
+}
+
+.button_acao:hover,
+.botoes_menu_plano_pesquisar:hover,
+.botao_novo_plano_menu:hover,
+.botoes_acoes:hover,
+.botao_sim:hover {
+    -fx-background-color: derive(#35a1ff, -12%);
+    -fx-text-fill: #e0e0e0;
+}
+
+.button_main,
+.botao_editar,
+.botao_salvar,
+.button_elaborar,
+.botoes_menu_grande_selecionado,
+.botoes_menu_plano_selecionado,
+.caixa_azul {
+    -fx-text-fill: #e0e0e0;
+}
+
+.guia .tab:selected,
+.guia .tab:selected .tab-label,
+.filtro_selecionavel_selecionado,
+.equipvinculados .list-cell:filled:selected .texto_equipvinculados,
+.botoes_menu_grande_selecionado,
+.botoes_menu_plano_selecionado {
+    -fx-text-fill: #e0e0e0;
+}
+
+.caixa_texto,
+.caixa_texto_null,
+.combobox_filtro,
+.filtro_selecionavel,
+.titulo_da_pagina,
+.barra_de_navegacao,
+.caixa_de_botoes,
+.filtros_titulo,
+.caixnhas_filtros,
+.borda_dos_filtros {
+    -fx-text-fill: #e0e0e0;
+}
+
+.caixa_texto .list-cell,
+.caixa_texto .text-field,
+.caixa_texto_null .list-cell,
+.caixa_texto_null .text-field,
+.combobox_filtro .list-cell,
+.combobox_filtro .text-field {
+    -fx-text-fill: #e0e0e0;
+}
+
+.botao_excluir,
+.confirmar_exclusao,
+.restaurar_null {
+    -fx-text-fill: #e0e0e0;
+}
+.modo_visualizacao .combo-box:disabled,
+.modo_visualizacao .combo-box:disabled .list-cell,
+.modo_visualizacao .date-picker:disabled,
+.modo_visualizacao .toggle-switch:disabled {
+    -fx-opacity: 0.92;
+}
+
+.modo_visualizacao .text-field:readonly,
+.modo_visualizacao .text-area:readonly {
+    -fx-cursor: default;
+}

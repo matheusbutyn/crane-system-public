@@ -1,0 +1,32 @@
+# Maven
+target/
+*.class
+
+# Package Files
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Logs e VM
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# Sistema Operacional
+Thumbs.db
+.DS_Store
+
+# PostgreSQL portátil local e build de distribuição
+pgsql/
+dist/

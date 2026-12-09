@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="main" alignment="TOP_CENTER" fillWidth="true" prefHeight="720.0" prefWidth="1030.0" spacing="12.0" styleClass="telas" stylesheets="@../../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cranesystem.crane.controller.gerenciamento.equipamento.TelaGerenciarEquipamentoController">
+   <padding>
+      <Insets bottom="14.0" left="22.0" right="22.0" top="8.0" />
+   </padding>
+   <children>
+      <VBox spacing="6.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="38.0" prefHeight="40.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="2.0" left="2.5" right="2.5" top="2.0" />
+               </padding>
+               <cursor>
+                  <Cursor fx:constant="DEFAULT" />
+               </cursor>
+               <children>
+                  <HBox alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="31.0" styleClass="barra_de_navegacao">
+                     <children>
+                        <Button fx:id="btnInicio" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#clicarBotaoInicio" prefHeight="25.0" prefWidth="25.0" styleClass="botao_barra_de_navegacao_clicavel">
+                           <graphic>
+                              <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
+                                 <image>
+                                    <Image url="@../../../images/home_azul.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Button>
+                        <ImageView fx:id="icon1" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true" styleClass="botao_barra_de_navegacao" translateY="1.0">
+                           <image>
+                              <Image url="@../../../images/ponta_flecha.png" />
+                           </image>
+                        </ImageView>
+                        <Button fx:id="BotaoBarraGestao" alignment="BASELINE_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#clicarBotaoBarraGestao" prefHeight="24.0" styleClass="botao_barra_de_navegacao_clicavel" text="GESTÃO DE ITENS" />
+                        <ImageView fx:id="icon2" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true" styleClass="botao_barra_de_navegacao">
+                           <image>
+                              <Image url="@../../../images/ponta_flecha.png" />
+                           </image>
+                        </ImageView>
+                        <Button alignment="BASELINE_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" styleClass="botao_barra_de_navegacao_clicavel" text="GERENCIAR EQUIPAMENTO" />
+                     </children>
+                     <padding>
+                        <Insets bottom="2.5" left="5.0" right="5.0" top="2.5" />
+                     </padding>
+                  </HBox>
+                  <Region prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <Label maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="34.0" styleClass="titulo_da_pagina" text="GERENCIAR EQUIPAMENTO" textAlignment="CENTER">
+                     <font>
+                        <Font name="Arial Nova Cond Light" size="40.0" />
+                     </font>
+                     <padding>
+                        <Insets left="12.0" right="12.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <Separator style="-fx-background-color: #000000;" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1360.0" minHeight="46.0" prefHeight="46.0" spacing="12.0">
+         <children>
+            <Label fx:id="resultadoBusca" style="-fx-font-family: 'Montserrat Regular'; -fx-font-size: 20;" styleClass="caixa_resultado_da_busca">
+               <font>
+                  <Font name="Arial Nova Cond Light" size="24.0" />
+               </font>
+            </Label>
+            <Region prefWidth="30.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnCriarEquipamento" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#criarEquipamento" prefHeight="42.0" styleClass="button_elaborar" text="NOVO" textFill="WHITE">
+               <graphic>
+                  <Label styleClass="mais_elaborar" text="+" textFill="WHITE">
+                     <padding>
+                        <Insets right="5.0" />
+                     </padding>
+                  </Label>
+               </graphic>
+               <padding>
+                  <Insets left="14.0" right="14.0" />
+               </padding>
+            </Button>
+            <Button fx:id="btnEditar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#iniciarEdicao" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+               <graphic>
+                  <ImageView fx:id="icone" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+         </padding>
+      </HBox>
+      <ListView fx:id="equipamentosEncontrados" maxWidth="1360.0" prefHeight="600.0" VBox.vgrow="ALWAYS">
+         <styleClass>
+            <String fx:value="tabela_para_itens_em_geral" />
+            <String fx:value="filtro_scroll_branco" />
+         </styleClass>
+      </ListView>
+   </children>
+</VBox>

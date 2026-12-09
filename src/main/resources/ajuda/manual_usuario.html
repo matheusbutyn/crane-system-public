@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crane System - Manual Completo de Operação & Guia de Telas</title>
+    <!-- Tipografia nativa do sistema operacional (zero requisições de rede, 100% offline e ultra-rápida) -->
+    <style>
+        :root {
+            --app-menus-bg: #D9D9D9;
+            --app-telas-bg: #F4F4F4;
+            --app-card-bg: #FFFFFF;
+            --app-card-border: #000000;
+            --app-border-radius: 10px;
+            --app-inner-radius: 8px;
+            --app-primary: #5344DF;
+            --app-primary-hover: #3D2CD7;
+            --app-accent-blue: #C2D7FD;
+            --app-accent-blue-hover: #ABC8FB;
+            --app-confirm: #00BF00;
+            --app-cancel: #DB0008;
+            --app-warning: #FFA000;
+            --app-text: #000000;
+            --app-text-muted: #555555;
+            --app-text-light: #909090;
+            --app-nav-border: #D7D7D7;
+            --app-shadow: 0 4px 10px rgba(120, 120, 120, 0.35);
+            --app-card-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            --app-sidebar-width: 290px;
+        }
+
+        [data-theme="dark"] {
+            --app-menus-bg: #444444;
+            --app-telas-bg: #1E1E1E;
+            --app-card-bg: #282828;
+            --app-card-border: #5A5A5A;
+            --app-primary: #5344DF;
+            --app-primary-hover: #3D2CD7;
+            --app-accent-blue: #2E3856;
+            --app-accent-blue-hover: #3B476E;
+            --app-confirm: #00BF00;
+            --app-cancel: #DB0008;
+            --app-warning: #FFA000;
+            --app-text: #E0E0E0;
+            --app-text-muted: #A0A0A0;
+            --app-text-light: #888888;
+            --app-nav-border: #505050;
+            --app-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            --app-card-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--app-telas-bg);
+            color: var(--app-text);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR - Menu Lateral de Navegação */
+        .sidebar-menu {
+            width: var(--app-sidebar-width);
+            background-color: var(--app-menus-bg);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 14px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding-bottom: 6px;
+        }
+
+        .sidebar-logo img {
+            max-width: 195px;
+            height: auto;
+            display: inline-block;
+        }
+
+        [data-theme="dark"] .sidebar-logo img {
+            filter: invert(1) brightness(1.2);
+        }
+
+        .sidebar-separator {
+            border: none;
+            border-top: 2px solid var(--app-card-border);
+            margin: 10px 8px 14px 8px;
+        }
+
+        .nav-category-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--app-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 10px 4px 10px;
+        }
+
+        .nav-menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .menu-btn {
+            background-color: var(--app-card-bg);
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-border-radius);
+            color: var(--app-text);
+            font-family: 'Montserrat', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            transition: all 0.15s ease;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--app-primary);
+            color: #FFFFFF;
+            border-color: var(--app-primary);
+            transform: translateX(3px);
+        }
+
+        .menu-btn.active {
+            background-color: var(--app-primary);
+            color: #FFFFFF;
+            border-color: var(--app-primary);
+            box-shadow: 0 3px 6px rgba(83, 68, 223, 0.4);
+        }
+
+        .menu-btn .btn-icon {
+            font-size: 14px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding-top: 12px;
+            border-top: 2px solid var(--app-card-border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--app-card-bg);
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-border-radius);
+            color: var(--app-text);
+            font-family: 'Montserrat', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 8px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--app-primary);
+            color: #FFFFFF;
+            border-color: var(--app-primary);
+        }
+
+        /* ÁREA PRINCIPAL (.telas) */
+        .main-workspace {
+            margin-left: var(--app-sidebar-width);
+            flex-grow: 1;
+            padding: 24px 32px 80px 32px;
+            max-width: calc(100vw - var(--app-sidebar-width));
+        }
+
+        /* HERO BANNER */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--app-primary) 0%, #3D2CD7 100%);
+            color: #FFFFFF;
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-border-radius);
+            padding: 22px 26px;
+            margin-bottom: 22px;
+            box-shadow: var(--app-card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-title h1 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .hero-title p {
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0.95;
+            max-width: 680px;
+            line-height: 1.4;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge-pill {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* BARRA DE PESQUISA INTELIGENTE (LIVE SEARCH) */
+        .search-container {
+            background-color: var(--app-card-bg);
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-border-radius);
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--app-card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-icon {
+            font-size: 18px;
+            color: var(--app-primary);
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            background: transparent;
+            color: var(--app-text);
+        }
+
+        .search-input::placeholder {
+            color: var(--app-text-light);
+            font-weight: 500;
+        }
+
+        .search-btn-clear {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--app-text-muted);
+            font-size: 16px;
+            font-weight: 800;
+            padding: 4px 8px;
+            display: none;
+        }
+
+        .search-results-info {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--app-primary);
+            white-space: nowrap;
+            display: none;
+        }
+
+        /* CARDS DO SISTEMA (.sub_telas) */
+        .system-card {
+            background-color: var(--app-card-bg);
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-border-radius);
+            padding: 24px;
+            margin-bottom: 26px;
+            box-shadow: var(--app-card-shadow);
+        }
+
+        .system-card.hidden {
+            display: none !important;
+        }
+
+        .card-header-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--app-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-header-divider {
+            border: none;
+            border-top: 2px solid var(--app-card-border);
+            margin-bottom: 18px;
+        }
+
+        p, li {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: var(--app-text);
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+            margin-bottom: 14px;
+        }
+
+        code {
+            background-color: var(--app-telas-bg);
+            border: 1px solid var(--app-nav-border);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--app-primary);
+        }
+
+        /* CALLOUTS E AVISOS */
+        .info-callout {
+            background-color: rgba(83, 68, 223, 0.08);
+            border-left: 6px solid var(--app-primary);
+            border-top: 1px solid var(--app-nav-border);
+            border-right: 1px solid var(--app-nav-border);
+            border-bottom: 1px solid var(--app-nav-border);
+            border-radius: 0 var(--app-border-radius) var(--app-border-radius) 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .warning-callout {
+            background-color: rgba(219, 0, 8, 0.08);
+            border-left: 6px solid var(--app-cancel);
+            border-top: 1px solid var(--app-nav-border);
+            border-right: 1px solid var(--app-nav-border);
+            border-bottom: 1px solid var(--app-nav-border);
+            border-radius: 0 var(--app-border-radius) var(--app-border-radius) 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .success-callout {
+            background-color: rgba(0, 191, 0, 0.08);
+            border-left: 6px solid var(--app-confirm);
+            border-top: 1px solid var(--app-nav-border);
+            border-right: 1px solid var(--app-nav-border);
+            border-bottom: 1px solid var(--app-nav-border);
+            border-radius: 0 var(--app-border-radius) var(--app-border-radius) 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .callout-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-callout .callout-title { color: var(--app-primary); }
+        .warning-callout .callout-title { color: var(--app-cancel); }
+        .success-callout .callout-title { color: var(--app-confirm); }
+
+        /* TABELAS DE CAMPOS E TELAS */
+        .field-guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 20px 0;
+            font-size: 13px;
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-inner-radius);
+            overflow: hidden;
+        }
+
+        .field-guide-table th {
+            background-color: var(--app-primary);
+            color: #FFFFFF;
+            text-align: left;
+            padding: 10px 14px;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field-guide-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--app-nav-border);
+            color: var(--app-text);
+            line-height: 1.5;
+            vertical-align: top;
+        }
+
+        .field-guide-table tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        [data-theme="dark"] .field-guide-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .tag-obrig {
+            background-color: var(--app-cancel);
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .tag-opcional {
+            background-color: var(--app-accent-blue);
+            color: #000000;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .tag-auto {
+            background-color: var(--app-confirm);
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        /* SUBSEÇÕES DE ABAS */
+        .tab-detail-box {
+            background-color: var(--app-telas-bg);
+            border: 2px solid var(--app-card-border);
+            border-radius: var(--app-inner-radius);
+            padding: 18px 20px;
+            margin-bottom: 22px;
+        }
+
+        .tab-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .tab-badge-number {
+            background-color: var(--app-primary);
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 13px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tab-detail-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--app-text);
+        }
+
+        .action-button-badge {
+            background-color: var(--app-card-bg);
+            border: 1px solid var(--app-card-border);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-weight: 800;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--app-text);
+        }
+
+        /* BOTÃO VOLTAR AO TOPO */
+        .btn-back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--app-primary);
+            color: #FFFFFF;
+            border: 2px solid var(--app-card-border);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            z-index: 99;
+        }
+
+        .btn-back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .btn-back-to-top:hover {
+            background-color: var(--app-primary-hover);
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVIDADE E IMPRESSÃO */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar-menu { width: 100%; height: auto; position: static; }
+            .main-workspace { margin-left: 0; max-width: 100vw; padding: 20px 16px; }
+        }
+
+        @media print {
+            .sidebar-menu, .search-container, .btn-back-to-top, .theme-toggle-btn {
+                display: none !important;
+            }
+            .main-workspace {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 0;
+            }
+            .system-card {
+                box-shadow: none;
+                border: 1px solid #000000;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU LATERAL (.menus idêntico ao desktop) -->
+    <aside class="sidebar-menu">
+        <div class="sidebar-logo">
+            <div style="font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #334155;">CRANE SYSTEM</div>
+        </div>
+        <hr class="sidebar-separator">
+
+        <div class="nav-category-title">Navegação do Sistema</div>
+        <ul class="nav-menu-list">
+            <li><a href="#visao-geral" class="menu-btn active"><span>Início & Visão Geral</span></a></li>
+            <li><a href="#tela-inicial-fluxo" class="menu-btn"><span>Tela Inicial & Rascunho</span></a></li>
+            <li><a href="#buscar-planos" class="menu-btn"><span>Buscar & Duplicar</span></a></li>
+        </ul>
+
+        <div class="nav-category-title">Elaborar Plano (9 Abas)</div>
+        <ul class="nav-menu-list">
+            <li><a href="#aba-identificacao" class="menu-btn"><span>Identificação</span></a></li>
+            <li><a href="#aba-guindaste" class="menu-btn"><span>Guindaste</span></a></li>
+            <li><a href="#aba-parametros" class="menu-btn"><span>Parâmetros Operacionais</span></a></li>
+            <li><a href="#aba-amarracao" class="menu-btn"><span>Amarração (Lingada)</span></a></li>
+            <li><a href="#aba-equipamentos" class="menu-btn"><span>Carga & Moitão</span></a></li>
+            <li><a href="#aba-momento" class="menu-btn"><span>Momento & Limiar %</span></a></li>
+            <li><a href="#modal-mini-paint" class="menu-btn"><span>Mini-Paint (Tabela)</span></a></li>
+            <li><a href="#aba-estudo-empirico" class="menu-btn"><span>Estudo Empírico / Solo</span></a></li>
+            <li><a href="#aba-vistas" class="menu-btn"><span>Vistas & Croquis</span></a></li>
+            <li><a href="#aba-finalizacao" class="menu-btn"><span>Finalização & PDF</span></a></li>
+        </ul>
+
+        <div class="nav-category-title">Cadastros Base</div>
+        <ul class="nav-menu-list">
+            <li><a href="#gestao-guindastes" class="menu-btn"><span>Guindastes & Tabelas</span></a></li>
+            <li><a href="#gestao-empresas" class="menu-btn"><span>Empresas (Exec/Solic)</span></a></li>
+            <li><a href="#gestao-responsaveis" class="menu-btn"><span>Riggers & Engenheiros</span></a></li>
+            <li><a href="#gestao-equipamentos" class="menu-btn"><span>Equipamentos & Moitões</span></a></li>
+        </ul>
+
+        <div class="nav-category-title">Utilitários & Sistema</div>
+        <ul class="nav-menu-list">
+            <li><a href="#consulta-planos" class="menu-btn"><span>Gestão & Busca de Planos</span></a></li>
+            <li><a href="#parametros-legendas" class="menu-btn"><span>Parâmetros & Legendas</span></a></li>
+            <li><a href="#seguranca-dados" class="menu-btn"><span>Backup (.crane) & Dados</span></a></li>
+            <li><a href="#atalhos-suporte" class="menu-btn"><span>Atalhos & Resolução de Falhas</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button type="button" class="theme-toggle-btn" onclick="alternarTema()">
+                <span>Alternar Tema</span>
+            </button>
+            <button type="button" class="theme-toggle-btn" onclick="window.print()">
+                <span>Imprimir Manual</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+    <main class="main-workspace">
+
+        <!-- BANNER DE BOAS-VINDAS -->
+        <div class="hero-banner">
+            <div class="hero-title">
+                <h1>Crane System - Manual Completo de Operação & Guia de Telas</h1>
+                <p>Guia detalhado para que você conheça cada tela, botão e campo do sistema, saiba exatamente o que preencher e nunca fique em dúvida durante a elaboração do seu Plano de Rigging.</p>
+            </div>
+        </div>
+
+        <!-- BARRA DE BUSCA EM TEMPO REAL -->
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="manualSearchInput" class="search-input" placeholder="Pesquise por qualquer tela, aba, botão ou campo (ex: rascunho, mini-paint, sapata, lança, limiar, pendente, duplicar, art, ibge)..." oninput="filtrarManual()">
+            <span id="searchResultsCount" class="search-results-info"></span>
+            <button id="searchClearBtn" class="search-btn-clear" onclick="limparBusca()" title="Limpar busca">✕</button>
+        </div>
+
+        <!-- SEÇÃO: VISÃO GERAL DO SISTEMA -->
+        <section id="visao-geral" class="system-card" data-keywords="visao geral conceito introducao regras fluxo base">
+            <div class="card-header-title">
+                Visão Geral & Como o Sistema se Organiza
+            </div>
+            <hr class="card-header-divider">
+            <p>O <strong>Crane System</strong> foi projetado para guiar o Rigger de forma linear e segura. Toda a elaboração é dividida em <strong>9 etapas interligadas</strong> com validações matemáticas automáticas.</p>
+            <div class="info-callout">
+                <div class="callout-title">Regra de Ouro do Sistema</div>
+                Você nunca precisa decorar cálculos complexos: ao informar a geometria da manobra (raio e lança) e os pesos (carga, moitão e amarrações), o Crane System cruza esses dados com a tabela de carga do guindaste e calcula o <strong>Limiar de Segurança (%)</strong> e a <strong>Pressão nas Sapatas</strong> automaticamente.
+            </div>
+            <p><strong>Estrutura de Pastas do Usuário:</strong> No seu Windows, tudo fica centralizado em <code>Documents/craneSystem/</code>:</p>
+            <ul>
+                <li><code>rascunhos/</code>: Guarda automaticamente o rascunho do plano em edição contínua.</li>
+                <li><code>imagens/</code>: Armazena tabelas de carga, croquis de vistas e fotos da operação.</li>
+                <li><code>backups/</code>: Arquivos compactados de segurança no formato <code>.crane</code>.</li>
+                <li><code>ajuda/</code>: Cópia deste manual para consulta offline instantânea.</li>
+            </ul>
+        </section>
+
+        <!-- SEÇÃO: TELA INICIAL & RASCUNHOS -->
+        <section id="tela-inicial-fluxo" class="system-card" data-keywords="tela inicial novo plano continuar rascunho botoes sair confirmar">
+            <div class="card-header-title">
+                Tela Inicial & Como Funciona o Rascunho Automático
+            </div>
+            <hr class="card-header-divider">
+            <p>Ao abrir o Crane System, a <strong>Tela Inicial</strong> apresenta os seguintes elementos:</p>
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th style="width:25%;">Elemento / Botão</th>
+                        <th style="width:45%;">O que faz?</th>
+                        <th style="width:30%;">Quando clicar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="action-button-badge">+ NOVO PLANO</span></td>
+                        <td>Inicia a elaboração de um plano de rigging do zero, abrindo o menu de 9 abas. Se já existir um rascunho anterior em aberto, o sistema exibe uma caixa de diálogo para escolher com segurança entre <strong>MANTER RASCUNHO</strong> (retomando o estudo) ou <strong>DESCARTAR RASCUNHO</strong> (em vermelho, alertando sobre o perigo de apagar os dados salvos).</td>
+                        <td>Sempre que for iniciar um novo estudo técnico.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="action-button-badge" style="background-color:var(--app-accent-blue);">CONTINUAR PLANO</span></td>
+                        <td>Esse botão acende em azul com o nome da obra sempre que houver um rascunho salvo (em memória ou em disco). Ao clicar, o sistema reabre exatamente na aba onde você parou, com todos os dados preenchidos.</td>
+                        <td>Após abrir o programa, cair a energia ou fechar o app sem emitir o PDF final.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="action-button-badge">Cards de Acesso Rápido</span></td>
+                        <td>Atalhos diretos para <em>Buscar Planos</em>, <em>Guindastes</em>, <em>Equipamentos</em>, <em>Empresas</em>, <em>Responsáveis</em> e <em>Backup</em>.</td>
+                        <td>Para ir direto a consultas e cadastros sem passar pelo menu lateral.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SEÇÃO: BUSCAR & DUPLICAR -->
+        <section id="buscar-planos" class="system-card" data-keywords="buscar duplicar planos clonar copiar historico filtros">
+            <div class="card-header-title">
+                Tela 'Buscar Planos' & A Função de Duplicação Ágil
+            </div>
+            <hr class="card-header-divider">
+            <p>Na tela <strong>Buscar Planos</strong> (acessível pelo menu lateral ou pela tela inicial), você tem acesso ao histórico completo de todos os planos de rigging emitidos.</p>
+            <p><strong>Filtros Disponíveis no Topo:</strong> Você pode pesquisar digitando qualquer trecho da <em>Obra/Local</em>, do <em>Modelo do Guindaste</em>, da <em>Empresa Solicitante</em> ou selecionando o <em>Status (Aprovado / Pendente)</em> e o <em>Período de Data</em>.</p>
+            <p><strong>Ações Disponíveis em Cada Card de Plano:</strong></p>
+            <ul>
+                <li><strong>Visualizar / PDF:</strong> Abre o documento PDF oficial gerado para conferência, impressão ou envio ao cliente.</li>
+                <li><strong>Editar:</strong> Reabre o plano no ambiente de elaboração caso precise ajustar parâmetros antes da entrega.</li>
+                <li><strong>Duplicar (Mágica da Agilidade):</strong> Copia integralmente todos os dados técnicos de um plano já emitido (guindaste, lingada, sapatas, raios, acessórios), gera automaticamente uma <strong>nova sigla sequencial</strong> (ex: <code>PRG.2026.001</code>) como um projeto totalmente novo e independente, e já abre no editor para você. Você só precisa ajustar a data ou algum raio específico e emitir um novo plano completo em minutos!</li>
+                <li><strong>Excluir:</strong> Remove o plano do histórico do sistema (solicita confirmação de segurança com aviso em destaque para evitar exclusões acidentais).</li>
+            </ul>
+        </section>
+
+        <!-- SEÇÃO: GUIA DETALHADO DAS 9 ABAS DE ELABORAÇÃO -->
+        <section id="guia-9-abas" class="system-card" data-keywords="elaborar plano 9 abas esteira passo a passo">
+            <div class="card-header-title">
+                Guia Definitivo das 9 Abas de Elaboração do Plano
+            </div>
+            <hr class="card-header-divider">
+            <p>Ao entrar em <strong>Elaborar Plano</strong>, você verá o menu vertical à esquerda com 9 botões correspondentes a cada aba. Abaixo está o detalhamento completo de cada uma para você nunca se perder:</p>
+
+            <!-- ABA 1: IDENTIFICAÇÃO -->
+            <div id="aba-identificacao" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">1</div>
+                    <div class="tab-detail-title">Aba 1: Identificação do Projeto e Responsáveis</div>
+                </div>
+                <p><strong>Objetivo:</strong> Definir as informações legais, institucionais e de rastreabilidade do içamento.</p>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Campo / Componente</th>
+                            <th>Tipo</th>
+                            <th>O que preencher?</th>
+                            <th>Obrigatório?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Local / Obra</strong></td>
+                            <td>Texto</td>
+                            <td>Nome da planta industrial, canteiro ou endereço onde o guindaste irá operar (ex: <em>Refinaria Duque de Caxias - Unidade U-300</em>).</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sigla do Plano</strong></td>
+                            <td>Texto Formatado</td>
+                            <td>Identificação ou sigla sequencial do plano (ex: <code>PRG.2026.001</code>). O sistema sugere e gera automaticamente, mas você pode personalizar livremente caso sua empresa ou cliente utilize um padrão próprio de numeração.</td>
+                            <td><span class="tag-auto">Automático</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revisão Int. / Ext.</strong></td>
+                            <td>Texto Curto</td>
+                            <td>Número de controle de revisão interna (da executora) e externa (do cliente). Padrão inicial: <code>00</code>.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Empresa Solicitante</strong></td>
+                            <td>Menu de Seleção</td>
+                            <td>Selecione a empresa contratante. Se for um cliente novo, clique no botão <code>+</code> ao lado para cadastrar na hora.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Empresa Executante</strong></td>
+                            <td>Menu de Seleção</td>
+                            <td>Selecione a empresa dona do guindaste / prestadora do içamento (ex: <em>Locadora Exemplo Ltda.</em>).</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rigger Responsável</strong></td>
+                            <td>Menu de Seleção</td>
+                            <td>Selecione o profissional de rigging. O sistema exibe o número de registro do MTE logo abaixo.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rigger Terceirizado?</strong></td>
+                            <td>Interruptor</td>
+                            <td>Se for necessário colocar o nome de outro rigger no lugar, ative o interruptor para abrir campos de Nome, Registro, Telefone e E-mail do terceiro.</td>
+                            <td><span class="tag-opcional">Opcional</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engenheiro Responsável</strong></td>
+                            <td>Menu de Seleção</td>
+                            <td>Selecione o Engenheiro Mecânico/Segurança. O sistema vincula o número de CREA e a ART que serão impressos no rodapé do documento.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Botões de Ação no Rodapé:</strong></p>
+                <ul>
+                    <li><span class="action-button-badge">AVANÇAR &gt;</span> Salva a identificação e passa imediatamente para a <em>Aba 2 (Guindaste)</em>.</li>
+                    <li><span class="action-button-badge">INÍCIO</span> Salva o rascunho e retorna com segurança para a tela principal.</li>
+                    <li><span class="action-button-badge">SAIR SEM SALVAR</span> Descarta as alterações recentes e fecha o plano.</li>
+                </ul>
+            </div>
+
+            <!-- ABA 2: GUINDASTE -->
+            <div id="aba-guindaste" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">2</div>
+                    <div class="tab-detail-title">Aba 2: Seleção e Configuração do Guindaste</div>
+                </div>
+                <p><strong>Objetivo:</strong> Escolher o guindaste na frota e carregar automaticamente sua ficha técnica e tabelas de carga cadastradas.</p>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Campo / Componente</th>
+                            <th>O que fazer?</th>
+                            <th>O que o sistema exibe?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Seletor de Guindaste</strong></td>
+                            <td>Clique e digite o modelo ou fabricante desejado (ex: <em>LIEBHERR LTM 11200</em>, <em>SANY STC 800S</em>, <em>DEMAG AC 155</em>).</td>
+                            <td>Filtra na hora dentre os modelos homologados da frota.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Painel de Especificações Técnicas</strong></td>
+                            <td>Apenas confira os dados carregados na tela.</td>
+                            <td>Exibe Capacidade Máxima (t), Comprimento da Lança (m), Peso Próprio do Chassi, Contrapeso Base e Raio Mínimo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Foto do Equipamento</strong></td>
+                            <td>A imagem lateral do caminhão/esteira é exibida para confirmação visual da configuração montada.</td>
+                            <td>Se o guindaste não tiver foto cadastrada, o sistema exibe um ícone representativo padrão.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Botão Lápis / Editar</strong></td>
+                            <td>Clique caso precise consultar ou atualizar alguma característica técnica ou tabela de carga do guindaste selecionado.</td>
+                            <td>Abre a janela de edição de guindaste sem perder o plano atual.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ABA 3: PARÂMETROS OPERACIONAIS -->
+            <div id="aba-parametros" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">3</div>
+                    <div class="tab-detail-title">Aba 3: Parâmetros Operacionais e Geometria da Lança</div>
+                </div>
+                <p><strong>Objetivo:</strong> Configurar a geometria física do içamento no local da obra.</p>
+                <div class="warning-callout">
+                    <div class="callout-title">Aviso de Dependência: Guindaste Obrigatório</div>
+                    Se você entrar nesta aba sem ter selecionado um guindaste na Aba 2, uma mensagem amarela com o botão <strong>'Selecionar Guindaste'</strong> aparecerá. Basta clicar nele para ser redirecionado imediatamente à Aba 2.
+                </div>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Unidade / Formato</th>
+                            <th>Como preencher?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Raio Máximo de Operação</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Distância horizontal crítica entre o centro de giro do guindaste e o ponto onde a carga será instalada/içada.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Comprimento da Lança</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Telescopagem necessária para atingir a altura e raio pretendidos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ângulo Mínimo e Máximo da Lança</strong></td>
+                            <td>Graus (°)</td>
+                            <td>Faixa de inclinação angular da lança durante o giro da peça.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abertura de Sapatas / Esteiras</strong></td>
+                            <td>Seletor</td>
+                            <td>Escolha a abertura dos estabilizadores (100% estendidos, 50% intermediário ou recolhidos).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Passadas no Moitão (Tambor)</strong></td>
+                            <td>Número de pernas</td>
+                            <td>Quantidade de passadas de cabo de aço passadas pelas roldanas do moitão para multiplicar a capacidade do guincho.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quadrante Inicial & Final</strong></td>
+                            <td>Seletor de Área</td>
+                            <td>Setor de giro da carga (ex: <em>Traseira (360°)</em>, <em>Lateral Direita</em>, <em>Sobre a Frente</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Velocidade Máxima do Vento</strong></td>
+                            <td>m/s ou km/h</td>
+                            <td>Limite operacional estabelecido pelo rigger.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ABA 4: AMARRAÇÃO -->
+            <div id="aba-amarracao" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">4</div>
+                    <div class="tab-detail-title">Aba 4: Amarração e Acessórios de Içamento (Lingada)</div>
+                </div>
+                <p><strong>Objetivo:</strong> Configurar a geometria dos cabos de amarração, eslingas e calcular a tensão resultante em cada perna.</p>
+                <p><strong>Campos de Geometria:</strong></p>
+                <ul>
+                    <li><strong>Pontos de Pega:</strong> Quantidade de olhais ou pontos de fixação na peça (ex: 2 ou 4 pontos).</li>
+                    <li><strong>Medida A, B e C (m):</strong> Cotas do triângulo da lingada (distância entre olhais e comprimento útil das eslingas).</li>
+                    <li><strong>Tensão Resultante na Eslinga:</strong> O software calcula instantaneamente a força de tração em toneladas que cada cabo/cinta sofrerá, considerando o ângulo com a horizontal.</li>
+                </ul>
+                <div class="info-callout">
+                    <div class="callout-title">Aviso de Carga Pendente</div>
+                    Se a carga ainda não tiver peso cadastrado, o botão <strong>'Preencher Carga'</strong> aparecerá na tela, permitindo ir direto à Aba 5 com 1 clique.
+                </div>
+            </div>
+
+            <!-- ABA 5: CARGA E EQUIPAMENTOS -->
+            <div id="aba-equipamentos" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">5</div>
+                    <div class="tab-detail-title">Aba 5: Dados da Carga, Moitão e Acessórios</div>
+                </div>
+                <p><strong>Objetivo:</strong> Especificar a peça a ser içada e somar todos os pesos dos acessórios que serão suspensos pelo gancho do guindaste.</p>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Seção</th>
+                            <th>Campos Disponíveis</th>
+                            <th>Instruções Operacionais</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dados da Carga</strong></td>
+                            <td>Descrição da Peça, Peso Unitário Líquido (t), Quantidade de Peças.</td>
+                            <td>Informe o peso real comprovado por nota fiscal ou projeto. O sistema multiplica pelo número de peças se for içamento em lote.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cabos de Içamento</strong></td>
+                            <td>Descrição, Comprimento (m), Diâmetro (mm), Peso (t), Número de Pernas.</td>
+                            <td>Descreva o conjunto de cabos ou cintas sintéticas principais.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acessórios Adicionais</strong></td>
+                            <td>Botões: <span class="action-button-badge">+ Adicionar Equipamento</span> e <span class="action-button-badge">Criar Novo</span>.</td>
+                            <td>Adicione o Moitão principal, ganchos auxiliares, manilhas curvas e balancins. Cada item adicionado tem seu peso somado automaticamente para o cálculo da Carga Total Bruta.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ABA 6: MOMENTO DE CARGA & LIMIAR % -->
+            <div id="aba-momento" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">6</div>
+                    <div class="tab-detail-title">Aba 6: Momento de Carga & Limiar de Segurança (%)</div>
+                </div>
+                <p><strong>Objetivo:</strong> O coração do plano de rigging! É aqui que o software compara a <em>Carga Total Bruta</em> com a <em>Capacidade Nominal da Tabela</em> e apura o <strong>Limiar de Segurança</strong>.</p>
+                <p><strong>Como definir a Capacidade Nominal nesta aba:</strong></p>
+                <ol>
+                    <li>Você pode digitar a capacidade diretamente no campo <code>Capacidade Máxima da Tabela</code>; ou</li>
+                    <li>Clicar no botão <span class="action-button-badge">Destacar Tabela de Carga</span> para abrir o <strong>Mini-Paint</strong> e demarcar visualmente a célula na imagem oficial do fabricante.</li>
+                </ol>
+            </div>
+
+            <!-- SEÇÃO ESPECIAL: ANOTADOR DE TABELA DE CARGA (MINI-PAINT) -->
+            <div id="modal-mini-paint" class="tab-detail-box" style="border-color:var(--app-primary);">
+                <div class="tab-detail-header">
+                    <div class="tab-detail-title">Guia do Anotador de Tabela de Carga (Mini-Paint)</div>
+                </div>
+                <p>Ao clicar no botão de anotar tabela na Aba 6 (ou em cards de tabela de carga), a tela de anotação é acoplada na janela principal. O usuário conta com ferramentas de marcação vetoriais translúcidas, zoom focado e navegação completa:</p>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Ferramenta / Ação</th>
+                            <th>Como usar na tela?</th>
+                            <th>Finalidade Técnica no Documento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Caixa Vermelha (Borda)</strong></td>
+                            <td>Clique na ferramenta e arraste sobre a célula que contém o valor de capacidade admitida no cruzamento Lança × Raio.</td>
+                            <td>Desenha um retângulo vazado com borda vermelha nítida e <strong>sem preenchimento</strong>, destacando o número exato sem encobrir os dados da tabela.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Caixa Azul (Borda)</strong></td>
+                            <td>Clique na ferramenta e arraste sobre a linha do raio ou sobre a coluna da lança.</td>
+                            <td>Desenha um retângulo vazado com borda azul e <strong>sem preenchimento</strong>, traçando o caminho de conferência visual para a fiscalização e cliente.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Caneta Livre</strong></td>
+                            <td>Desenho livre com o mouse em vermelho ou azul.</td>
+                            <td>Para circular notas de rodapé da tabela (ex: <em>'contrapeso 12,5t - 360°'</em>) ou anotações complementares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mover (Pan)</strong></td>
+                            <td>Selecione a ferramenta e arraste a imagem com o botão esquerdo. <strong>Dica Pro:</strong> Você também pode mover a tabela a qualquer momento clicando e arrastando com o <strong>botão direito</strong> ou <strong>botão do meio</strong> do mouse, com qualquer ferramenta ativa!</td>
+                            <td>Permite enquadrar qualquer região de tabelas extensas ou com alta resolução sem limitações de rolagem.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zoom Centrado & Slider</strong></td>
+                            <td>Ajuste o slider de <strong>20% a 250%</strong>, clique em <em>Resetar Zoom</em> ou utilize o atalho <code>Ctrl + Roda do Mouse</code>.</td>
+                            <td>O zoom com <code>Ctrl + Roda</code> é <strong>centrado no ponteiro do mouse</strong>, permitindo ampliar diretamente na célula desejada instantaneamente.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Desfazer & Limpar</strong></td>
+                            <td>Atalhos ou botões na barra de ferramentas.</td>
+                            <td>Remove o último elemento desenhado (suporta múltiplos níveis de undo) ou limpa todas as marcações da sessão atual.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>APLICAR NA TABELA</strong></td>
+                            <td>Clique neste botão verde quando concluir as demarcações.</td>
+                            <td>Mescla as demarcações à imagem em alta fidelidade e salva na pasta do plano, atualizando o cálculo e o relatório PDF.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cancelar com Confirmação</strong></td>
+                            <td>Botão Cancelar ou tecla <code>Esc</code>.</td>
+                            <td>Se houver marcações não salvas, o sistema exibe diálogo de segurança com opções <strong>CONTINUAR EDITANDO</strong> e <strong>DESCARTAR MARCAÇÕES</strong> para evitar perda acidental.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ABA 7: ESTUDO EMPÍRICO E PATOLAMENTO -->
+            <div id="aba-estudo-empirico" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">7</div>
+                    <div class="tab-detail-title">Aba 7: Estudo Empírico e Apoio no Solo (Patolamento)</div>
+                </div>
+                <p><strong>Objetivo:</strong> Garantir que a pressão transmitida pelas sapatas aos dormentes e ao solo não cause afundamento do guindaste.</p>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Campo / Componente</th>
+                            <th>Como preencher?</th>
+                            <th>Resultado Calculado pelo Sistema</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Quantidade de Sapatas</strong></td>
+                            <td>Informe o número de sapatas que sustentam a carga máxima no quadrante (geralmente 2 patolas mais solicitadas).</td>
+                            <td>Calcula a <strong>Carga Máxima por Sapata (t)</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seletor de Tipo de Solo</strong></td>
+                            <td>Selecione o tipo de terreno (ex: <em>Concreto Armado</em>, <em>Asfalto Compactado</em>, <em>Argila Rija</em>, <em>Aterro Compactado</em>). Você pode cadastrar novo solo clicando em <code>+ Criar Tipo de Solo</code>.</td>
+                            <td>Carrega a resistência geológica admissível em t/m² ou kgf/cm².</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dimensões dos Mats / Pranchões</strong></td>
+                            <td>Informe o comprimento e largura dos pranchões de madeira de lei ou chapas de aço posicionadas sob a patola.</td>
+                            <td>O sistema calcula a <strong>Área de Distribuição (m²)</strong> e a <strong>Pressão Efetiva no Solo</strong>, comparando se está dentro da margem de segurança.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ABA 8: VISTAS TÉCNICAS E CROQUIS -->
+            <div id="aba-vistas" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">8</div>
+                    <div class="tab-detail-title">Aba 8: Vistas Técnicas (Planta, Elevação e Croquis)</div>
+                </div>
+                <p><strong>Objetivo:</strong> Inserir os desenhos esquemáticos da operação para que a equipe de campo compreenda o raio de giro, a posição das patolas e os obstáculos ao redor.</p>
+                <p>A tela conta com 4 quadros de inserção com botões dedicados:</p>
+                <ul>
+                    <li><strong>1. Vista Aérea / Planta Baixa:</strong> Botão <span class="action-button-badge">Anexar Imagem Aérea</span>. Mostra o raio de ação e posicionamento das sapatas.</li>
+                    <li><strong>2. Vista Frontal / Elevação:</strong> Botão <span class="action-button-badge">Anexar Imagem Frontal</span>. Mostra a altura do obstáculo, comprimento da lança e folga até a carga.</li>
+                    <li><strong>3. Vista Lateral:</strong> Botão <span class="action-button-badge">Anexar Imagem Lateral</span>. Perfil da peça e da amarração.</li>
+                    <li><strong>4. Vista 3D / Detalhes:</strong> Botão <span class="action-button-badge">Anexar Imagem 3D</span>. Foto do local ou modelo isométrico.</li>
+                </ul>
+                <p><em>Formatos suportados: PNG, JPG e JPEG. A borda do quadro acende em cor destacada confirmando o anexo com sucesso.</em></p>
+            </div>
+
+            <!-- ABA 9: FINALIZAÇÃO E EMISSÃO DE PDF -->
+            <div id="aba-finalizacao" class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">9</div>
+                    <div class="tab-detail-title">Aba 9: Finalização, Aprovação e Emissão de PDF</div>
+                </div>
+                <p><strong>Objetivo:</strong> Painel de validação final e geração do documento executivo.</p>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th>Botão / Opção</th>
+                            <th>O que faz?</th>
+                            <th>Condição para Ativar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="action-button-badge" style="background-color:var(--app-confirm); color:#FFFFFF;">GERAR PDF</span></td>
+                            <td>Compila todas as 9 abas, tabelas destacadas, croquis e assinaturas gerando o arquivo PDF de alta definição pronto para impressão ou assinatura digital.</td>
+                            <td><strong>Obrigatório status APROVADO</strong> (Limiar &le; 100% e campos mandatórios preenchidos).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="action-button-badge">SALVAR</span></td>
+                            <td>Salva todas as informações do plano com segurança no sistema, permitindo que você consulte, edite ou duplique este projeto a qualquer momento.</td>
+                            <td>Pode ser acionado a qualquer momento durante a elaboração.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interruptor Cabeçalho & Rodapé</strong></td>
+                            <td>Permite ligar ou desligar o bloco de logotipos e carimbos no PDF gerado.</td>
+                            <td>Útil caso o cliente exija papel timbrado próprio pré-impresso.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="action-button-badge">Editar Considerações</span></td>
+                            <td>Abre a tela de notas técnicas caso você queira adicionar observações contratuais específicas antes da impressão.</td>
+                            <td>Opcional.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: GESTÃO DE GUINDASTES & TABELAS DE CARGA -->
+        <!-- ======================================================== -->
+        <section id="gestao-guindastes" class="system-card" data-keywords="gestao guindastes frota tabela de carga fabricante lanca jib contrapeso chassi patolas sapata 16:9">
+            <div class="card-header-title">
+                Módulo de Guindastes & Tabelas de Carga do Fabricante
+            </div>
+            <hr class="card-header-divider">
+            <p>O <strong>Crane System</strong> centraliza toda a frota técnica da sua empresa, vindo pré-configurado de fábrica com modelos homologados dos maiores fabricantes mundiais (<em>Sany, XCMG, Demag, Tadano, Grove, Madal</em>). Você pode cadastrar novos equipamentos, editar especificações ou importar tabelas de carga de alta resolução a qualquer momento.</p>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:18px 0 10px 0;">Tela de Consulta e Gestão de Guindastes:</h3>
+            <p>Acessível pelo menu lateral em <strong>Guindastes</strong> ou pelos cards da tela inicial:</p>
+            <ul>
+                <li><strong>Filtro por Fabricante:</strong> O menu lateral esquerdo lista todos os fabricantes cadastrados com checkboxes para filtrar instantaneamente na lista central.</li>
+                <li><strong>Botão '+ NOVO GUINDASTE':</strong> Abre o formulário completo de cadastro dividido em 4 abas técnicas.</li>
+                <li><strong>Modo Edição (Ícone do Lápis no Topo):</strong> Ao clicar no lápis superior da tela, os cards de guindaste exibem botões de <strong>Editar</strong> (abre as 4 abas para ajuste) e <strong>Excluir</strong> (lixeira vermelha).</li>
+            </ul>
+            <div class="info-callout">
+                <div class="callout-title">Exclusão Inteligente e Preservação de Histórico</div>
+                Você pode excluir qualquer guindaste, acessório, empresa ou responsável com total tranquilidade. Se o item ainda não tiver sido utilizado em nenhum plano, ele é removido imediatamente; caso já faça parte de planos de rigging emitidos anteriormente, o sistema realiza uma <strong>preservação inteligente de histórico</strong> — ocultando o item das próximas seleções para manter sua tela limpa e organizada, mas preservando intactos todos os planos antigos e seus relatórios em PDF já emitidos.
+            </div>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:24px 0 10px 0;">As 4 Abas Técnicas de Cadastro do Guindaste:</h3>
+
+            <!-- GUINDASTE ABA 1 -->
+            <div class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">1</div>
+                    <div class="tab-detail-title">Aba 1: Dados Principais & Geometria do Equipamento</div>
+                </div>
+                <table class="field-guide-table">
+                    <thead>
+                        <tr>
+                            <th style="width:25%;">Campo / Componente</th>
+                            <th style="width:15%;">Unidade</th>
+                            <th style="width:45%;">Instruções de Preenchimento</th>
+                            <th style="width:15%;">Obrigatório?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Modelo do Guindaste</strong></td>
+                            <td>Texto (até 45 carac.)</td>
+                            <td>Identificação comercial exata do guindaste (ex: <code>LTM 11200-9.1</code>, <code>STC 800S</code>, <code>AC 155</code>, <code>MD 300</code>).</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fabricante</strong></td>
+                            <td>Menu de Seleção</td>
+                            <td>Selecione a montadora na lista. Se for uma nova marca, clique no botão <code>+</code> ao lado para cadastrar na hora.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capacidade Máxima Nominal</strong></td>
+                            <td>Toneladas (t)</td>
+                            <td>Capacidade bruta máxima homologada pelo fabricante na menor configuração de raio/lança.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Altura na Cap. Máxima</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Altura útil do gancho atingida no ponto em que o guindaste entrega sua capacidade nominal máxima.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Comprimento da Lança Máxima</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Extensão máxima da lança telescópica ou treliçada principal sem acessórios.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Comprimento Máximo do Jib</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Extensão máxima da extensão basculante (JIB / Fly Jib) quando aplicável. Se não possuir, preencher com <code>0</code>.</td>
+                            <td><span class="tag-opcional">Opcional</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abertura Longitudinal Sapatas</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Distância entre eixos das sapatas dianteiras e traseiras (comprimento da base de patolamento).</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abertura Lateral Sapatas</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Distância entre sapatas esquerdas e direitas com 100% dos braços estendidos (largura da base).</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contrapeso Total Máximo</strong></td>
+                            <td>Toneladas (t)</td>
+                            <td>Soma de todas as placas de contrapeso admitidas para a configuração máxima do equipamento.</td>
+                            <td><span class="tag-opcional">Opcional</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Raio Mínimo e Máximo</strong></td>
+                            <td>Metros (m)</td>
+                            <td>Envelope operacional de alcance do guindaste (ex: Raio Mínimo: <code>2,5m</code>, Raio Máximo: <code>68,0m</code>).</td>
+                            <td><span class="tag-opcional">Opcional</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Peso do Chassi / Equipamento</strong></td>
+                            <td>Toneladas (t)</td>
+                            <td>Peso próprio do conjunto transportador em ordem de marcha sem contrapesos adicionais.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Descrição Técnica</strong></td>
+                            <td>Texto Livre</td>
+                            <td>Observações sobre tração (ex: <em>8x8x8</em>), número de eixos, tipo de chassi ou limitações contratuais.</td>
+                            <td><span class="tag-opcional">Opcional</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Foto Oficial do Guindaste</strong></td>
+                            <td>Imagem (PNG/JPG)</td>
+                            <td>Botão <span class="action-button-badge">Anexar Imagem</span>. O sistema aplica corte e enquadramento proporção <strong>16:9 automático</strong> para exibição limpa em cards e na folha técnica.</td>
+                            <td><span class="tag-obrig">Sim</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- GUINDASTE ABA 2 -->
+            <div class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">2</div>
+                    <div class="tab-detail-title">Aba 2: Descrições Adicionais e Configurações de Montagem</div>
+                </div>
+                <p>Permite registrar configurações pré-definidas de montagem física para guiar a equipe de campo (ex: <em>"Lança telescópica 52m + 1 seção treliçada"</em>, <em>"Montagem obrigatória com ancoragem Y / Superlift"</em>, <em>"Configuração especial para trânsito rodoviário"</em>). <strong>Regra do Sistema:</strong> Cada guindaste suporta <strong>até 3 descrições adicionais</strong> de montagem, com suporte completo a caracteres técnicos, acentuação e medidas que saem impressas com clareza no cabeçalho e nas especificações técnicas do documento final.</p>
+            </div>
+
+            <!-- GUINDASTE ABA 3 -->
+            <div class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">3</div>
+                    <div class="tab-detail-title">Aba 3: Tabelas de Carga do Fabricante (Alta Resolução)</div>
+                </div>
+                <p>É o catálogo digital de imagens das tabelas de capacidade do guindaste:</p>
+                <ul>
+                    <li><strong>Upload de Imagens:</strong> Permite anexar arquivos PNG ou JPG das tabelas oficiais digitalizadas do manual do fabricante.</li>
+                    <li><strong>Descrição da Tabela:</strong> Dê um nome técnico claro a cada imagem anexada (ex: <code>Lança 42m - Contrapeso 12.5t - Sapatas 100% - Giro 360°</code>). Essa descrição aparece em forma de <em>tooltip</em> instantâneo ao passar o mouse sobre a tabela durante a elaboração do plano de rigging!</li>
+                    <li><strong>Slider de Zoom na Grade:</strong> Controle de ampliação na tela para inspecionar os números da tabela sem precisar de leitor de imagens externo.</li>
+                    <li><strong>Conexão com a Aba 6 e o Mini-Paint:</strong> Toda tabela cadastrada aqui fica automaticamente disponível como card interativo na Aba 6 do plano para ser demarcada pelo Rigger.</li>
+                </ul>
+            </div>
+
+            <!-- GUINDASTE ABA 4 -->
+            <div class="tab-detail-box">
+                <div class="tab-detail-header">
+                    <div class="tab-badge-number">4</div>
+                    <div class="tab-detail-title">Aba 4: Equipamentos e Moitões Vinculados Padrão</div>
+                </div>
+                <p>Permite vincular quais moitões, pesos de bola e esticadores pertencem de fábrica a este guindaste. A interface divide-se em duas listas laterais:</p>
+                <ul>
+                    <li><strong>Equipamentos Disponíveis:</strong> Todos os acessórios cadastrados no acervo da empresa com campo de busca rápida.</li>
+                    <li><strong>Equipamentos Vinculados:</strong> Itens selecionados para este guindaste. Ao selecioná-lo na elaboração de um plano, o sistema já sugere esses moitões automaticamente, economizando tempo de digitação.</li>
+                    <li><strong>Botões de Ação:</strong> Botões direcionais <code>Vincular &gt;</code> e <code>&lt; Desvincular</code> para transferir itens entre as listas com 1 clique.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: GESTÃO DE EMPRESAS (EXECUTORA E SOLICITANTE) -->
+        <!-- ======================================================== -->
+        <section id="gestao-empresas" class="system-card" data-keywords="gestao empresas executora solicitante cliente cnpj ibge endereco logotipo contratante">
+            <div class="card-header-title">
+                Módulo de Gestão de Empresas (Executora & Solicitante)
+            </div>
+            <hr class="card-header-divider">
+            <p>O Crane System faz uma separação técnica e jurídica rigorosa entre as duas partes envolvidas na operação de guindar:</p>
+
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th style="width:25%;">Tipo de Empresa</th>
+                        <th style="width:40%;">Papel no Plano de Rigging</th>
+                        <th style="width:35%;">Onde os Dados Aparecem?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Empresa Executora</strong></td>
+                        <td>A empresa dona do guindaste, contratada para executar o içamento ou a própria prestadora de serviços de guindaste (ex: <em>Locadora Exemplo Ltda.</em>).</td>
+                        <td>Cabeçalho oficial de todas as páginas do PDF com Logotipo, Razão Social, CNPJ, Telefone e Endereço.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Empresa Solicitante</strong></td>
+                        <td>O cliente contratante, dono da carga ou gestor da obra (ex: <em>Petrobras, Vale, Construtora Andrade Gutierrez</em>).</td>
+                        <td>Bloco de Identificação do Cliente na primeira folha do relatório executivo.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Campos da Empresa Executora:</h3>
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Validação & Formato</th>
+                        <th>Importância no Relatório Técnico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Razão Social</strong></td>
+                        <td>Texto (até 95 carac.)</td>
+                        <td>Nome jurídico completo para fins contratuais e de seguro da carga.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CNPJ</strong></td>
+                        <td>Máscara automática <code>00.000.000/0000-00</code></td>
+                        <td>Validação de dígitos verificadores contra fraudes e erros de digitação.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telefone / WhatsApp</strong></td>
+                        <td>Máscara <code>(00) 00000-0000</code></td>
+                        <td>Canal de contato impresso para emergências de engenharia em campo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>E-mail & Site</strong></td>
+                        <td>Formato de e-mail e URL válidos</td>
+                        <td>Contatos institucionais para auditoria e fiscalização.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estado (UF) & Município</strong></td>
+                        <td><strong>Integração Oficial com Cidades IBGE</strong></td>
+                        <td>Ao selecionar a UF (ex: <code>RJ</code>), o seletor carrega todos os municípios daquele estado com busca por digitação rápida.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Endereço Completo</strong></td>
+                        <td>Rua, número, bairro e CEP</td>
+                        <td>Endereço da sede da empresa prestadora.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Logotipo Oficial</strong></td>
+                        <td>Upload de imagem (PNG/JPG)</td>
+                        <td>O logotipo é renderizado em alta definição no cabeçalho superior do plano de rigging. Recomenda-se imagem com fundo transparente.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Cadastro Ágil de Empresa Solicitante (Cliente):</h3>
+            <p>O cadastro do cliente exige apenas o <strong>Nome / Razão Social</strong> (até 95 caracteres). Esse cadastro pode ser realizado com tranquilidade no menu <em>Empresas &gt; Nova Empresa Solicitante</em> ou <strong>diretamente durante a elaboração do plano</strong> na Aba 1, clicando no botão <code>+</code> ao lado do seletor, sem sair da esteira de trabalho.</p>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: GESTÃO DE RESPONSÁVEIS TÉCNICOS -->
+        <!-- ======================================================== -->
+        <section id="gestao-responsaveis" class="system-card" data-keywords="gestao responsaveis rigger engenheiro crea mte cft art assinatura">
+            <div class="card-header-title">
+                Módulo de Responsáveis Técnicos (Riggers & Engenheiros)
+            </div>
+            <hr class="card-header-divider">
+            <p>Em conformidade com as diretrizes do <strong>CREA</strong>, todo plano de rigging deve possuir autoria de um profissional qualificado de amarração (Rigger) e a responsabilidade técnica legal de um Engenheiro habilitado.</p>
+
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th style="width:25%;">Profissional</th>
+                        <th style="width:40%;">Campos Cadastrados</th>
+                        <th style="width:35%;">Impacto no Plano & PDF</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Rigger Responsável</strong></td>
+                        <td>
+                            • Nome Completo<br>
+                            • Número de Registro Profissional (MTE / CFT / Portaria 3.214)<br>
+                            • Telefone com DDD (formatação automática)<br>
+                            • E-mail profissional<br>
+                            • Assinatura (opcional): imagem PNG/JPG, de preferência com fundo transparente. Aparece acima do nome na folha de assinaturas do PDF; sem imagem, o espaço fica em branco.
+                        </td>
+                        <td>Sai impresso no cabeçalho do plano e na folha de assinaturas como autor do estudo de movimentação de carga.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Engenheiro Responsável</strong></td>
+                        <td>
+                            • Nome Completo<br>
+                            • Número de Registro no CREA com UF (ex: <code>CREA 123456/D-PR</code>)<br>
+                            • Assinatura (opcional): mesma regra do Rigger
+                        </td>
+                        <td>Vinculado diretamente ao número de <strong>ART (Anotação de Responsabilidade Técnica)</strong> no rodapé do documento.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-callout">
+                <div class="callout-title">Diferencial: Rigger Terceirizado na Aba 1</div>
+                Caso a operação utilize um Rigger autônomo excepcionalmente para algum trabalho, não é necessário cadastrá-lo na equipe fixa da sua empresa: basta marcar a opção <em>'Rigger Terceirizado?'</em> na Aba 1 de elaboração do plano para informar nome, registro profissional, telefone e e-mail que valerão exclusivamente para esse plano específico. Como o Rigger Terceirizado não possui cadastro prévio de assinatura digital, o espaço correspondente na folha de assinaturas do PDF sairá em branco para assinatura manual ou externa.
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: GESTÃO DE EQUIPAMENTOS & ACESSÓRIOS DE IÇAMENTO -->
+        <!-- ======================================================== -->
+        <section id="gestao-equipamentos" class="system-card" data-keywords="gestao equipamentos acessorios moitao balancim manilha cinta cabo de aco peso">
+            <div class="card-header-title">
+                Módulo de Equipamentos & Acessórios de Içamento
+            </div>
+            <hr class="card-header-divider">
+            <p>O módulo de <strong>Equipamentos</strong> cadastra todos os dispositivos que ficam suspensos pelo gancho do guindaste durante o içamento. Manter essa biblioteca sempre atualizada garante que o cálculo do peso bruto seja preciso até o último quilograma.</p>
+
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Como Preencher?</th>
+                        <th>Por que é fundamental?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tipo de Equipamento</strong></td>
+                        <td>Menu de Seleção com botão <code>+</code></td>
+                        <td>Selecione a família do acessório (ex: <em>Moitão, Balancim, Manilha, Cinta de Poliéster, Cabo de Aço, Esticador, Pega-Chapas</em>). Você pode cadastrar novas famílias clicando em <code>+</code>.</td>
+                        <td>Permite agrupar os acessórios e filtrar facilmente na Aba 5 do plano.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Descrição do Equipamento</strong></td>
+                        <td>Texto (até 95 carac.)</td>
+                        <td>Descreva o modelo, capacidade nominal e especificações técnicas (ex: <code>Moitão 5 Roldanas Liebherr 80t</code>, <code>Manilha Curva 1.3/4" Grau 8 - 25t</code>, <code>Balancim Tubular Modular 30t - 6m</code>).</td>
+                        <td>Essa descrição sai impressa na tabela oficial de acessórios suspensos do PDF.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peso Unitário (kg)</strong></td>
+                        <td>Numérico de Alta Precisão</td>
+                        <td>Informe o peso real em quilogramas aferido na balança ou indicado na plaqueta de identificação do fabricante.</td>
+                        <td><strong>Impacto Direto no Limiar:</strong> Todo acessório adicionado ao plano é somado automaticamente à carga líquida. Um erro no peso do moitão altera a margem de segurança do guindaste!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: GESTÃO E CONSULTA DE PLANOS DE RIGGING -->
+        <!-- ======================================================== -->
+        <section id="consulta-planos" class="system-card" data-keywords="consultar planos buscar duplicar visualizar somente leitura pdf filtros data status">
+            <div class="card-header-title">
+                Módulo de Gestão, Consulta & Duplicação de Planos
+            </div>
+            <hr class="card-header-divider">
+            <p>A tela <strong>Consultar Planos</strong> (acessível pelo menu lateral ou pela tela inicial) é a central de inteligência da sua operação. Aqui você pesquisa, audita, duplica e gera PDFs de qualquer trabalho já realizado.</p>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Filtros de Busca Multicritério (Menu Lateral Esquerdo):</h3>
+            <ul>
+                <li><strong>Filtro por Modelos de Guindaste:</strong> Checkboxes individuais para cada guindaste da frota com contagem de ocorrências.</li>
+                <li><strong>Filtro por Empresa Executora & Solicitante:</strong> Buscas inteligentes por digitação rápida nos seletores.</li>
+                <li><strong>Filtro por Período de Emissão:</strong> Seletores de <code>Data Inicial</code> e <code>Data Final</code> com calendário nativo para encontrar planos por data de montagem.</li>
+                <li><strong>Filtro por Status:</strong> Caixas de seleção para <strong>Concluído (Aprovado)</strong> ou <strong>Pendente</strong>.</li>
+                <li><strong>Botões Buscar & Limpar:</strong> Aplica os filtros na hora ou restaura a listagem de todos os planos.</li>
+            </ul>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:24px 0 10px 0;">Operações Disponíveis em Cada Card de Plano:</h3>
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th style="width:25%;">Ação / Botão</th>
+                        <th style="width:45%;">O que acontece no sistema?</th>
+                        <th style="width:30%;">Quando utilizar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="action-button-badge">Visualizar Plano</span></td>
+                        <td>Abre o plano completo navegável pelas 9 abas no <strong>Modo Somente-Leitura</strong>. Todos os campos e seletores ficam travados com visual escurecido para impedir alterações acidentais em planos já emitidos.</td>
+                        <td>Para auditoria, conferência de campo ou consulta de parâmetros sem risco de alterar os dados.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="action-button-badge" style="background-color:var(--app-confirm); color:#FFFFFF;">Gerar PDF</span></td>
+                        <td>Disponível diretamente no card para planos com status <em>Aprovado</em>. Abre o seletor de arquivos para salvar o PDF vetorial em segundos sem precisar entrar no editor.</td>
+                        <td>Para reimpressão rápida ou reenvio ao cliente.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="action-button-badge">Editar (Modo Lápis)</span></td>
+                        <td>Ativado ao clicar no lápis superior da tela de consulta. Reabre o plano no modo de edição plena com cálculo automático e validações ativas.</td>
+                        <td>Caso precise atualizar parâmetros operacionais antes da assinatura final.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="action-button-badge" style="background-color:var(--app-accent-blue); color:#000000;">Duplicar Plano (Ícone de Cópia)</span></td>
+                        <td><strong>A ferramenta de máxima produtividade:</strong> Clona 100% dos dados técnicos (guindaste, raio, lança, lingada, sapatas, notas e imagens anotadas), gera automaticamente uma <strong>nova Sigla sequencial</strong> (ex: <code>PRG.2026.028</code>), desvincula os IDs antigos e abre o plano duplicado para edição.</td>
+                        <td>Ideal para obras com içamentos repetitivos ou peças com pequenas variações de peso e raio. Economiza até 90% do tempo de elaboração!</td>
+                    </tr>
+                    <tr>
+                        <td><span class="action-button-badge" style="background-color:var(--app-cancel); color:#FFFFFF;">Excluir</span></td>
+                        <td>Exibe caixa de confirmação com aviso de segurança na tela antes de remover o plano do histórico definitivamente, evitando cliques acidentais.</td>
+                        <td>Para descartar testes ou estudos descartados pela engenharia.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: PARÂMETROS DA EMPRESA & LEGENDAS DO PDF -->
+        <!-- ======================================================== -->
+        <section id="parametros-legendas" class="system-card" data-keywords="parametros empresa legendas logo notas rodape cabecalho consideracoes direitos autorais normas">
+            <div class="card-header-title">
+                Parâmetros da Empresa & Legendas Técnicas do PDF
+            </div>
+            <hr class="card-header-divider">
+            <p>O menu <strong>Parâmetros</strong> (acessível pelo menu lateral) permite personalizar a identidade jurídica, cláusulas de responsabilidade e textos padronizados que constam nas folhas finais de encerramento do relatório executivo.</p>
+
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th style="width:25%;">Submenu</th>
+                        <th style="width:45%;">O que é configurado?</th>
+                        <th style="width:30%;">Como editar?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Legendas & Simbologias</strong></td>
+                        <td>Define a tabela explicativa de variáveis técnicas e o bloco de observações técnicas pré-impressas no relatório.</td>
+                        <td>Clique no botão de <strong>Lápis (Editar)</strong>. O botão se transforma em um botão verde de <strong>Check (Confirmar)</strong>. Digite o texto e clique no check para gravar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Considerações Gerais de Segurança</strong></td>
+                        <td>Texto oficial com as diretrizes operacionais obrigatórias: normas regulamentadoras aplicadas, limite máximo de velocidade do vento, requisitos de isolamento da área de giro e obrigatoriedade de patolamento sobre dormentes.</td>
+                        <td>Edição direta dos textos e notas explicativas. As alterações são salvas automaticamente e passam a valer para todos os novos planos gerados pela sua empresa.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Direitos Autorais & Legislação</strong></td>
+                        <td>Cláusula de propriedade intelectual do projeto de içamento, sigilo de informações do cliente e declaração de responsabilidade civil/técnica dos profissionais signatários.</td>
+                        <td>Edição com alternância Lápis/Check e aplicação imediata nos próximos PDFs gerados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: SEGURANÇA, BACKUP (.CRANE) & DADOS -->
+        <!-- ======================================================== -->
+        <section id="seguranca-dados" class="system-card" data-keywords="backup restore restaurar crane imagens orfas seguranca copia seguranca salvar recuperar">
+            <div class="card-header-title">
+                Segurança de Dados, Backup (.crane) & Restauração Preventiva
+            </div>
+            <hr class="card-header-divider">
+            <p>Os projetos de içamento da sua empresa possuem grande valor operacional e jurídico. Por isso, o Crane System conta com uma funcionalidade completa e intuitiva de cópia de segurança em arquivo único, garantindo proteção total contra perdas acidentais.</p>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Como Funciona o Arquivo de Backup '.crane':</h3>
+            <p>O arquivo com extensão <code>.crane</code> é um pacote único de segurança que guarda tudo o que você precisa:</p>
+            <ul>
+                <li><strong>1. Todos os Cadastros e Planos:</strong> Todos os seus planos de rigging emitidos, histórico de içamentos, guindastes, clientes, lingadas, acessórios e dados dos responsáveis técnicos.</li>
+                <li><strong>2. Acervo Completo de Imagens:</strong> Todas as fotos de guindastes, croquis de vistas e tabelas de carga anotadas da sua pasta <code>Documentos/craneSystem/imagens/</code>.</li>
+                <li><strong>Praticidade Total:</strong> Você pode copiar esse arquivo <code>.crane</code> para um pendrive, HD externo ou nuvem (Google Drive, OneDrive) e restaurar todo o seu acervo em qualquer outro computador em poucos segundos!</li>
+            </ul>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Como Exportar uma Cópia de Segurança (Backup):</h3>
+            <ul>
+                <li><strong>Painel Informativo:</strong> Exibe a data, hora e tamanho do último backup gerado no seu computador.</li>
+                <li><strong>Geração do Arquivo:</strong> No menu lateral, acesse <strong>Segurança de Dados &gt; Exportar Backup</strong> e clique no botão <span class="action-button-badge">Novo Backup</span>. O sistema sugere um nome organizado com a data de hoje (ex: <code>backup_crane_2026-11-03.crane</code>) e permite escolher onde salvar.</li>
+                <li><strong>Sem Travamentos:</strong> Uma barra de progresso acompanha a geração sem congelar o sistema. Ao finalizar, uma mensagem verde confirma que o backup foi gerado com sucesso.</li>
+            </ul>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Como Restaurar seus Dados (Troca de Computador ou Recuperação):</h3>
+            <div class="success-callout">
+                <div class="callout-title">Proteção Automática Antes de Restaurar</div>
+                Antes de substituir qualquer informação ao restaurar um arquivo <code>.crane</code>, o sistema cria <strong>automaticamente uma cópia de segurança prévia dos dados atuais</strong> na pasta <code>Documentos/craneSystem/backups_automaticos/</code>. Assim, mesmo que você selecione um arquivo antigo por engano, nada do que você já fez será perdido!
+            </div>
+            <ol>
+                <li>No menu <em>Segurança de Dados &gt; Importar Backup</em>, clique em <span class="action-button-badge">Anexar Arquivo</span> e escolha o seu arquivo <code>.crane</code>.</li>
+                <li>O sistema exibe o nome e o tamanho do pacote anexado para sua conferência.</li>
+                <li>Clique no botão <span class="action-button-badge" style="background-color:var(--app-cancel); color:#FFFFFF;">Restaurar Backup</span> e confirme a operação na janela de aviso. Em instantes todos os seus planos e fotos estarão de volta!</li>
+            </ol>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Higienização Automática de Imagens:</h3>
+            <p>Ao longo dos meses de trabalho, fotos de teste ou croquis descartados podem acumular-se em disco. O Crane System possui uma rotina inteligente que analisa as imagens em <code>craneSystem/imagens/</code> e elimina com segurança aquelas que não pertencem a nenhum guindaste, plano ou empresa ativa, mantendo o computador sempre limpo e rápido.</p>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:20px 0 10px 0;">Tudo Pronto e Integrado (Sem Preocupações Técnicas):</h3>
+            <p>O Crane System foi construído para que você foque exclusivamente no planejamento dos içamentos e na segurança operacional. Todo o gerenciamento de gravação, leitura de tabelas e processamento de cálculos ocorre de forma silenciosa e automática em segundo plano, sem necessidade de nenhuma intervenção técnica manual por parte do operador.</p>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- SEÇÃO: ATALHOS DO TECLADO, FAQ & RESOLUÇÃO DE PROBLEMAS -->
+        <!-- ======================================================== -->
+        <section id="atalhos-suporte" class="system-card" data-keywords="atalhos teclado faq duvidas perguntas suporte teclas falhas problemas pendente limiar">
+            <div class="card-header-title">
+                Atalhos do Teclado, Perguntas Frequentes & Resolução de Falhas
+            </div>
+            <hr class="card-header-divider">
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:10px 0 10px 0;">Guia Completo de Atalhos de Produtividade:</h3>
+            <table class="field-guide-table">
+                <thead>
+                    <tr>
+                        <th style="width:30%;">Atalho / Ação do Mouse</th>
+                        <th style="width:40%;">Onde Funciona?</th>
+                        <th style="width:30%;">Efeito no Sistema</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Tab</code> / <code>Shift + Tab</code></td>
+                        <td>Formulários e Telas de Cadastro</td>
+                        <td>Avança para o próximo campo ou retorna para o anterior sem usar o mouse.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Enter</code></td>
+                        <td>Diálogos, Buscas e Alertas</td>
+                        <td>Confirma caixas de diálogo, aciona o botão primário ou executa a busca.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Esc</code></td>
+                        <td>Modais, Anotador de Tabela e Avisos</td>
+                        <td>Fecha janelas sobrepostas, cancela seleções ou fecha modais.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Ctrl + Roda do Mouse</code></td>
+                        <td>Anotador de Tabelas (Mini-Paint)</td>
+                        <td><strong>Zoom centrado no ponteiro do mouse</strong> (20% a 250%).</td>
+                    </tr>
+                    <tr>
+                        <td><code>Arrastar com Botão Direito / Meio</code></td>
+                        <td>Anotador de Tabelas (Mini-Paint)</td>
+                        <td><strong>Mover a tabela (Pan)</strong> livremente em qualquer direção.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Ctrl + Z</code></td>
+                        <td>Anotador de Tabelas (Mini-Paint)</td>
+                        <td>Desfaz a última marcação ou traço desenhado.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size:15px; font-weight:800; color:var(--app-primary); margin:24px 0 10px 0;">Resolução de Falhas e Dúvidas Frequentes (FAQ):</h3>
+
+            <div style="margin-bottom:18px;">
+                <p style="font-weight:800; color:var(--app-primary); margin-bottom:4px;">1. Por que o botão 'Gerar PDF' está desabilitado na Aba 9?</p>
+                <p>O botão de emissão fica desabilitado quando o plano de rigging está com status <strong>PENDENTE</strong>. Verifique os três motivos mais comuns:<br>
+                • <strong>Limiar &gt; 100%:</strong> O peso total içado supera a capacidade admissível da tabela na geometria informada. Aumente o guindaste, reduza o raio ou alivie acessórios.<br>
+                • <strong>Responsáveis Não Preenchidos:</strong> A Aba 1 exige obrigatoriamente a seleção de um Rigger e de um Engenheiro Responsável.<br>
+                • <strong>Capacidade Máxima da Tabela em Branco:</strong> Na Aba 6, confirme se o valor da capacidade do fabricante foi informado no campo numérico ou preenchido via demarcação no Mini-Paint.</p>
+            </div>
+
+            <div style="margin-bottom:18px;">
+                <p style="font-weight:800; color:var(--app-primary); margin-bottom:4px;">2. Fechei o aplicativo sem querer ou faltou energia. Meus dados foram perdidos?</p>
+                <p><strong>Não!</strong> O Crane System salva o estado da sua edição em tempo real na pasta de segurança do seu computador em <code>Documentos/craneSystem/rascunhos/</code>. Ao reabrir o programa, você pode simplesmente clicar no botão azul <span class="action-button-badge" style="background-color:var(--app-accent-blue);">CONTINUAR PLANO</span> na tela inicial para retomar exatamente na mesma aba em que estava trabalhando.</p>
+            </div>
+
+            <div style="margin-bottom:18px;">
+                <p style="font-weight:800; color:var(--app-primary); margin-bottom:4px;">3. O que acontece ao clicar em '+ NOVO PLANO' se já houver um rascunho anterior?</p>
+                <p>O sistema exibirá uma caixa de confirmação preventiva com duas opções claras:<br>
+                • <strong>MANTER RASCUNHO (Azul):</strong> Abre o rascunho salvo anteriormente para você continuar de onde parou.<br>
+                • <strong>DESCARTAR RASCUNHO (Vermelho):</strong> Apaga o rascunho antigo com segurança e abre um formulário 100% em branco para um novo estudo.</p>
+            </div>
+
+            <div style="margin-bottom:18px;">
+                <p style="font-weight:800; color:var(--app-primary); margin-bottom:4px;">4. O que acontece com os planos antigos se eu excluir um guindaste, acessório, empresa ou responsável?</p>
+                <p>Os planos antigos permanecem <strong>100% intactos</strong>! O Crane System utiliza <strong>Preservação Inteligente de Histórico</strong>: ao excluir um item que já foi utilizado em planos de rigging anteriores, o sistema o remove imediatamente das listas e caixas de seleção ativas para manter sua tela limpa e organizada, mas preserva seus dados técnicos e imagens arquivados com segurança para que o histórico e a emissão de PDFs de planos antigos nunca sejam prejudicados.</p>
+            </div>
+
+            <div style="margin-bottom:18px;">
+                <p style="font-weight:800; color:var(--app-primary); margin-bottom:4px;">5. Onde encontro os arquivos de imagem e backups no Windows?</p>
+                <p>Todos os seus arquivos ficam centralizados na sua pasta pessoal de documentos do Windows: <code>Documentos\craneSystem\</code>. Lá você encontrará as pastas <code>imagens/</code> (fotos de guindastes, croquis e tabelas de carga), <code>backups/</code> (suas cópias de segurança geradas), <code>backups_automaticos/</code> e <code>rascunhos/</code>.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+    <button type="button" id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Voltar ao topo">
+        ▲
+    </button>
+
+    <script>
+    // ================= TEMA CLARO / ESCURO =================
+    function alternarTema() {
+        const htmlEl = document.documentElement;
+        const novoTema = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', novoTema);
+        try { localStorage.setItem('crane_manual_theme', novoTema); } catch(e){}
+    }
+    try {
+        const salvo = localStorage.getItem('crane_manual_theme');
+        if (salvo) document.documentElement.setAttribute('data-theme', salvo);
+    } catch(e){}
+
+    // ================= BOTÃO VOLTAR AO TOPO (THROTTLED LEVE) =================
+    const btnTop = document.getElementById('btnBackToTop');
+    let btnVisible = false;
+    let scrollDebounce = null;
+    window.addEventListener('scroll', function() {
+        if (!scrollDebounce) {
+            scrollDebounce = setTimeout(function() {
+                scrollDebounce = null;
+                const shouldBeVisible = (window.pageYOffset || document.documentElement.scrollTop) > 350;
+                if (shouldBeVisible !== btnVisible) {
+                    btnVisible = shouldBeVisible;
+                    btnTop.classList.toggle('visible', btnVisible);
+                }
+            }, 80);
+        }
+    }, { passive: true });
+
+    // ================= MENU ATIVO (INTERSECTION OBSERVER ULTRA-EFICIENTE) =================
+    const linksMenu = document.querySelectorAll('.nav-menu-list a');
+    let currentActiveId = null;
+    if ('IntersectionObserver' in window) {
+        const observerOptions = { root: null, rootMargin: '-10% 0px -70% 0px', threshold: 0 };
+        const secaoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    if (id && id !== currentActiveId) {
+                        currentActiveId = id;
+                        linksMenu.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('section[id]').forEach(secao => secaoObserver.observe(secao));
+    }
+
+    // ================= BUSCA INTELIGENTE DE ALTA PERFORMANCE =================
+    // Pré-armazena o texto em memória na inicialização (elimina innerText lento e layout thrashing)
+    let itensPesquisa = [];
+    function inicializarIndiceBusca() {
+        itensPesquisa = [];
+        document.querySelectorAll('.system-card, .tab-detail-box').forEach(el => {
+            itensPesquisa.push({
+                elemento: el,
+                texto: (el.textContent || '').toLowerCase().replace(/\s+/g, ' '),
+                keywords: (el.getAttribute('data-keywords') || '').toLowerCase()
+            });
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', inicializarIndiceBusca);
+    } else {
+        inicializarIndiceBusca();
+    }
+
+    let debounceBusca = null;
+    function filtrarManual() {
+        clearTimeout(debounceBusca);
+        debounceBusca = setTimeout(executarFiltro, 100);
+    }
+
+    function executarFiltro() {
+        const input = document.getElementById('manualSearchInput');
+        const query = (input ? input.value : '').toLowerCase().trim();
+        const clearBtn = document.getElementById('searchClearBtn');
+        const infoLabel = document.getElementById('searchResultsCount');
+        if (itensPesquisa.length === 0) inicializarIndiceBusca();
+
+        if (!query) {
+            if (clearBtn) clearBtn.style.display = 'none';
+            if (infoLabel) infoLabel.style.display = 'none';
+            itensPesquisa.forEach(item => item.elemento.classList.remove('hidden'));
+            return;
+        }
+
+        if (clearBtn) clearBtn.style.display = 'inline-block';
+        let encontrados = 0;
+        const termos = query.split(/\s+/).filter(t => t.length > 0);
+
+        itensPesquisa.forEach(item => {
+            const bateu = termos.every(termo => item.texto.includes(termo) || item.keywords.includes(termo));
+            if (bateu) {
+                item.elemento.classList.remove('hidden');
+                encontrados++;
+            } else {
+                item.elemento.classList.add('hidden');
+            }
+        });
+
+        if (infoLabel) {
+            infoLabel.innerText = encontrados + (encontrados === 1 ? ' resultado encontrado' : ' resultados encontrados');
+            infoLabel.style.display = 'inline-block';
+        }
+    }
+
+    function limparBusca() {
+        const input = document.getElementById('manualSearchInput');
+        if (input) {
+            input.value = '';
+            executarFiltro();
+            input.focus();
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="main" alignment="CENTER" prefHeight="720.0" prefWidth="250.0" styleClass="menus" stylesheets="@../../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cranesystem.crane.controller.gerenciamento.responsavel.MenuGerenciarResponsavelController">
+   <children>
+      <VBox maxHeight="-Infinity" minHeight="-Infinity" prefHeight="80.0" prefWidth="100.0" styleClass="logo_menu">
+         <children>
+            <ImageView fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="logo_menu">
+               <image>
+                  <Image url="@../../../images/brand_logo.png" />
+               </image>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </ImageView>
+         </children>
+      </VBox>
+      <VBox>
+         <children>
+            <Separator scaleY="2.0" scaleZ="0.0" style="-fx-background-color: #000000;" />
+         </children>
+         <padding>
+            <Insets left="38.0" right="38.0" top="-13.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" minHeight="-Infinity" prefHeight="50.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnInicio" mnemonicParsing="false" onAction="#clicarBotaoInicio" prefHeight="48.0" prefWidth="96.0" styleClass="botoes_acoes">
+               <graphic>
+                  <ImageView fx:id="icon4" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/home.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="btnVoltar" mnemonicParsing="false" onAction="#clicarBotaoVoltar" prefHeight="48.0" prefWidth="96.0" styleClass="botoes_acoes">
+               <graphic>
+                  <ImageView fx:id="icon5" fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../images/voltar.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets top="-8.0" />
+         </VBox.margin>
+      </HBox>
+      <Label alignment="CENTER" contentDisplay="CENTER" minHeight="-Infinity" prefHeight="30.0" prefWidth="220.0" styleClass="titulo_da_pagina" text="FILTROS" textAlignment="CENTER">
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </Label>
+      <VBox alignment="CENTER" spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+         <children>
+            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="filtro_scroll" translateY="-10.0">
+               <content>
+                  <VBox alignment="TOP_CENTER" prefWidth="230.0" spacing="15.0">
+                     <children>
+                        <VBox alignment="TOP_CENTER" fillWidth="false" prefWidth="200.0" spacing="4.0" styleClass="borda_dos_filtros">
+                           <children>
+                              <Button fx:id="btnFiltroTipo" alignment="BASELINE_LEFT" minHeight="40.0" mnemonicParsing="false" onAction="#clicarFiltroTipo" prefWidth="220.0" styleClass="filtros_titulo" text="TIPO">
+                                 <graphic>
+                                    <Group fx:id="iconeTipo" rotate="90.0">
+                                       <children>
+                                          <ImageView fx:id="icon1" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../images/ponta_flecha.png" />
+                                             </image></ImageView>
+                                       </children>
+                                    </Group>
+                                 </graphic>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </Button>
+                              <VBox fx:id="caixaTipo" alignment="CENTER" prefWidth="220.0" spacing="5.0" style="-fx-background-color: #00000000;" styleClass="caixinhas_filtros">
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                                 <children>
+                                    <Button fx:id="btnFiltroTipoTodos" alignment="BASELINE_LEFT" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onAction="#clicarFiltroTipoTodos" prefHeight="25.0" prefWidth="220.0" styleClass="filtro_selecionavel" text="TODOS">
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                       <padding>
+                                          <Insets left="10.0" />
+                                       </padding>
+                                    </Button>
+                                    <Button fx:id="btnFiltroTipoRigger" alignment="BASELINE_LEFT" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onAction="#clicarFiltroTipoRigger" prefHeight="25.0" prefWidth="220.0" styleClass="filtro_selecionavel" text="RIGGER">
+                                       <padding>
+                                          <Insets left="10.0" />
+                                       </padding></Button>
+                                    <Button fx:id="btnFiltroTipoEngenheiro" alignment="BASELINE_LEFT" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" onAction="#clicarFiltroTipoEngenheiro" prefHeight="25.0" prefWidth="220.0" styleClass="filtro_selecionavel" text="ENGENHEIRO">
+                                       <padding>
+                                          <Insets left="10.0" />
+                                       </padding></Button>
+                                 </children></VBox>
+                           </children>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </VBox>
+                        <VBox alignment="CENTER" fillWidth="false" prefWidth="200.0" styleClass="borda_dos_filtros">
+                           <children>
+                              <Button fx:id="btnFiltroRegistro" alignment="BASELINE_LEFT" minHeight="40.0" mnemonicParsing="false" onAction="#clicarFiltroRegistro" prefWidth="220.0" styleClass="filtros_titulo" text="REGISTRO">
+                                 <graphic>
+                                    <Group fx:id="iconeRegistro" rotate="90.0">
+                                       <children>
+                                          <ImageView fx:id="icon2" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../images/ponta_flecha.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </Group>
+                                 </graphic>
+                              </Button>
+                              <TextField fx:id="campoRegistro" alignment="CENTER" minHeight="-Infinity" prefHeight="25.0" prefWidth="220.0" promptText="REGISTRO DO RESPONSÁVEL" styleClass="combobox_filtro">
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" fillWidth="false" prefWidth="200.0" styleClass="borda_dos_filtros">
+                           <children>
+                              <Button fx:id="btnFiltroNome" alignment="BASELINE_LEFT" minHeight="40.0" mnemonicParsing="false" onAction="#clicarFiltroNome" prefWidth="220.0" styleClass="filtros_titulo" text="NOME">
+                                 <graphic>
+                                    <Group fx:id="iconeNome" rotate="90.0">
+                                       <children>
+                                          <ImageView fx:id="icon3" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../../../images/ponta_flecha.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </Group>
+                                 </graphic>
+                              </Button>
+                              <TextField fx:id="campoNome" alignment="CENTER" minHeight="-Infinity" prefHeight="25.0" prefWidth="220.0" promptText="NOME DO RESPONSÁVEL" styleClass="combobox_filtro">
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </TextField>
+                           </children>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+                     </padding>
+                  </VBox>
+               </content>
+               <VBox.margin>
+                  <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+               </VBox.margin>
+            </ScrollPane>
+         </children>
+         <VBox.margin>
+            <Insets left="15.0" right="15.0" />
+         </VBox.margin>
+         <padding>
+            <Insets bottom="-10.0" top="10.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" maxHeight="70.0" maxWidth="220.0" minHeight="70.0" minWidth="220.0" prefHeight="70.0" prefWidth="220.0" styleClass="borda_da_caixa_de_filtros">
+         <children>
+            <Button fx:id="btnBuscar" mnemonicParsing="false" onAction="#buscarResponsavel" prefHeight="40.0" prefWidth="80.0" styleClass="button_acao" text="BUSCAR" textFill="WHITE">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="btnLimpar" mnemonicParsing="false" onAction="#limparFiltros" prefHeight="40.0" prefWidth="80.0" styleClass="button_secundario" text="LIMPAR">
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
+               <cursor>
+                  <Cursor fx:constant="OPEN_HAND" />
+               </cursor>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets bottom="30.0" />
+         </VBox.margin>
+         <cursor>
+            <Cursor fx:constant="DEFAULT" />
+         </cursor>
+      </HBox>
+   </children>
+</VBox>

@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.controlsfx.control.SearchableComboBox?>
+
+<VBox fx:id="main" alignment="CENTER" fillWidth="false" prefHeight="720.0" prefWidth="1030.0" spacing="20.0" styleClass="telas" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cranesystem.crane.controller.planos.TelaGuindastePlanoController">
+   <children>
+      <VBox fx:id="barraNavegacao">
+         <children>
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="46.0" prefWidth="1000.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="2.5" left="2.5" right="2.5" top="2.5" />
+               </padding>
+               <cursor>
+                  <Cursor fx:constant="DEFAULT" />
+               </cursor>
+               <children>
+                  <HBox alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="31.0" styleClass="barra_de_navegacao">
+                     <children>
+                        <Button fx:id="btnInicio" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#clicarBotaoInicio" prefHeight="25.0" prefWidth="25.0" styleClass="botao_barra_de_navegacao_clicavel">
+                           <graphic>
+                              <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" translateY="-1.0">
+                                 <image>
+                                    <Image url="@../../images/home_azul.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Button>
+                        <ImageView fx:id="icon1" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true" styleClass="botao_barra_de_navegacao" translateY="1.0">
+                           <image>
+                              <Image url="@../../images/ponta_flecha.png" />
+                           </image>
+                        </ImageView>
+                        <Button alignment="BASELINE_LEFT" layoutX="65.0" layoutY="14.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="24.0" styleClass="botao_barra_de_navegacao_clicavel" text="ELABORAR PLANO" />
+                     </children>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <padding>
+                        <Insets bottom="2.5" left="5.0" right="2.5" top="2.5" />
+                     </padding>
+                  </HBox>
+                  <Region minWidth="8.0" prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <HBox fx:id="hboxInformacoes" alignment="CENTER" maxHeight="-Infinity" maxWidth="450.0" minHeight="-Infinity" minWidth="180.0" prefHeight="40.0" prefWidth="360.0" spacing="10.0" styleClass="titulo_da_pagina" HBox.hgrow="SOMETIMES">
+                     <children>
+                        <Label fx:id="labelSiglaCabecalho" text="SIGLA_PLANO">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="labelMarginalCabecalho" text="MARGINAL_CAPA">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="labelDiaCabecalho" text="DIA_ABERTURA">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <Region minWidth="8.0" prefHeight="0.0" HBox.hgrow="ALWAYS" />
+                  <Label fx:id="tituloTela" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" styleClass="titulo_da_pagina" text="GUINDASTE" textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Arial Nova Cond Light" size="40.0" />
+                     </font>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets top="4.0" />
+               </VBox.margin>
+            </HBox>
+            <Separator style="-fx-background-color: #000000;">
+               <VBox.margin>
+                  <Insets bottom="0.0" top="6.0" />
+               </VBox.margin>
+            </Separator>
+         </children>
+      </VBox>
+      <HBox fx:id="botoesAvancar" alignment="CENTER_RIGHT" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="55.0" spacing="15.0">
+         <children>
+            <Label fx:id="info" maxWidth="500.0" style="-fx-font-family: 'Montserrat Regular'; -fx-font-size: 28;" styleClass="caixa_resultado_da_busca">
+               <font>
+                  <Font name="Arial Nova Cond Light" size="36.0" />
+               </font>
+            </Label>
+            <Region prefWidth="50.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnSair" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#sairSemSalvar" prefHeight="50.0" style="-fx-font-size: 13;" styleClass="botao_cancelar" text="CANCELAR" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Button>
+            <Button fx:id="btnAvancar" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#avancarSecao" prefHeight="50.0" styleClass="button_elaborar" text="AVANÇAR" textFill="WHITE">
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets bottom="-14.0" top="-10.0" />
+         </VBox.margin>
+         <padding>
+            <Insets bottom="2.5" left="2.5" right="2.5" top="2.5" />
+         </padding>
+      </HBox>
+      <VBox styleClass="tabela_para_itens_em_geral">
+         <children>
+            <Label prefWidth="6000.0" styleClass="titulo_obrigatorio" text="*Campo Obrigatório">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="25.0" right="10.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <HBox fx:id="painelNormal1" alignment="CENTER" spacing="10.0">
+               <children>
+                  <Label alignment="BOTTOM_LEFT" minWidth="100.0" prefWidth="4500.0" styleClass="titulo_filtro" text="Guindaste*">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Label>
+                  <SearchableComboBox fx:id="comboboxGuindaste" maxHeight="50.0" minHeight="-Infinity" prefHeight="50.0" prefWidth="5000.0" styleClass="caixa_texto">
+                     <padding>
+                        <Insets bottom="-2.0" left="-2.0" right="-2.0" top="-2.0" />
+                     </padding>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </SearchableComboBox>
+                  <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#editarGuindaste" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/pencil.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <cursor>
+                        <Cursor fx:constant="OPEN_HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="btnCriarGuind" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#criarGuindaste" prefHeight="42.0" prefWidth="42.0" styleClass="botao_editar">
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../images/plus.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <cursor>
+                        <Cursor fx:constant="OPEN_HAND" />
+                     </cursor>
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" right="10.0" top="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets left="25.0" right="25.0" />
+               </VBox.margin>
+            </HBox>
+            <Separator prefWidth="1300.0" style="-fx-background-color: #D9D9D9;">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Separator>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minHeight="400.0" styleClass="filtro_scroll">
+               <content>
+                  <VBox alignment="TOP_CENTER" minHeight="393.0" spacing="20.0" styleClass="background_branco">
+                     <children>
+                        <HBox fx:id="layoutCard" maxWidth="1.7976931348623157E308" spacing="18.0">
+                           <children>
+                              <VBox minWidth="515.0" prefWidth="5000.0" spacing="10.0">
+                                 <children>
+                                    <HBox spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label minWidth="-Infinity" styleClass="texto_bold_card_guindaste" text="FABRICANTE:" />
+                                          <Label fx:id="textoFabricante" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="MODELO:" />
+                                          <Label fx:id="textoModelo" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="ABERTURA SAPATAS:" />
+                                          <Label fx:id="textoSapatas" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label minWidth="-Infinity" styleClass="texto_bold_card_guindaste" text="CAPACIDADE DE ELEVAÇÃO:" />
+                                          <Label fx:id="textoCapacMax" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="COMPRIMENTO DA LANÇA:" />
+                                          <Label fx:id="textoCompLanca" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="PESO:" />
+                                          <Label fx:id="textoPeso" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox fx:id="textoRaioBox" spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="RAIO MÍN/MAX:" />
+                                          <Label fx:id="textoRaio" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox fx:id="textoJibBox" spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="COMPRIMENTO DA JIB:" />
+                                          <Label fx:id="textoJib" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox fx:id="textoContrapesoBox" spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="CONTRAPESO TOTAL:" />
+                                          <Label fx:id="textoContrapeso" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox fx:id="textoAdicionalBox" spacing="15.0" styleClass="borda_da_caixa_de_filtros">
+                                       <children>
+                                          <Label maxHeight="23.0" minWidth="-Infinity" prefHeight="23.0" styleClass="texto_bold_card_guindaste" text="ADICIONAL:" />
+                                          <Label fx:id="textoAdicional" styleClass="nomes_card" wrapText="true" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="2.0" right="2.0" />
+                                       </padding>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <Pane maxHeight="-Infinity" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="190.0" prefWidth="340.0" style="-fx-border-color: transparent; -fx-background-color: transparent;">
+                                 <children>
+                                    <StackPane>
+                                       <children>
+                                          <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="193.0" prefWidth="340.0" style="-fx-border-color: #000000;" styleClass="tabela_para_itens_em_geral">
+                                             <children>
+                                                <StackPane fx:id="painel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" translateX="2.0" translateY="2.0">
+                                                   <children>
+                                                      <ImageView fx:id="imagemGuindaste" fitHeight="189.0" fitWidth="336.0" pickOnBounds="true" preserveRatio="true">
+                                                         <viewport>
+                                                            <Rectangle2D />
+                                                         </viewport>
+                                                      </ImageView>
+                                                   </children>
+                                                </StackPane>
+                                             </children>
+                                          </Pane>
+                                          <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="193.0" prefWidth="340.0" styleClass="borda_imagem" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </Pane>
+                           </children>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                  </VBox>
+               </content>
+               <padding>
+                  <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+               </padding>
+            </ScrollPane>
+         </children>
+      </VBox>
+   </children>
+</VBox>
