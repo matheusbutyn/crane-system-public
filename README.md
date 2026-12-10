@@ -120,7 +120,7 @@ As credenciais são resolvidas automaticamente por `com.cranesystem.crane.config
 Todos os scripts SQL necessários para montar a base encontram-se na pasta `scripts/`:
 - `scripts/estruturaTabelas.sql` — Criação do banco, tipos ENUM, tabelas e integridade relacional.
 - `scripts/funcoesETriggers.sql` — Funções de cálculo de limiar e gatilhos de validação.
-- `scripts/cargaDeTeste.sql` — Carga com 23 modelos reais de guindastes (incluindo o XCMG QY 70 K-1 de 100t), fabricantes, equipamentos, empresas e tipos de solo em UTF-8.
+- `scripts/cargaDeTeste.sql` — Carga com 2 modelos fictícios de guindastes, fabricantes, equipamentos, empresas e tipos de solo em UTF-8.
 
 ### Ordem de Execução dos Scripts:
 1. `estruturaTabelas.sql`
@@ -178,10 +178,10 @@ crane_system/
 ├── scripts/
 │   ├── estruturaTabelas.sql             # DDL: Tabelas, ENUMs e integridade relacional
 │   ├── funcoesETriggers.sql             # DDL: Funções PL/pgSQL e triggers de cálculo
-│   ├── cargaDeTeste.sql                 # DML: Catálogo de guindastes reais e carga de teste (UTF-8)
+│   ├── cargaDeTeste.sql                 # DML: Catálogo de guindastes fictícios e carga de teste (UTF-8)
 │   └── imagens/                         # Acervo base de imagens da carga de teste
-│       ├── empresas/                    # Logos das empresas executoras (empresa_1 a 27)
-│       └── guindastes/                  # Fotos dos guindastes reais (guindaste_1 a 24)
+│       ├── empresas/                    # Logos das empresas executoras fictícias (empresa_1 a 2)
+│       └── guindastes/                  # Fotos dos guindastes fictícios (guindaste_1 a 2)
 ├── src/
 │   ├── main/
 │   │   ├── java/com/cranesystem/crane/
